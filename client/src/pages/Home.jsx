@@ -1,108 +1,110 @@
-import { ArrowRight, Shield, Activity, Bell, TrendingUp, FileText, Smartphone, Heart, Pill, CheckCircle } from 'lucide-react';
+import { ArrowRight, Shield, Activity, Bell, Heart, Pill, Smartphone, Brain, CheckCircle2, TrendingUp } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import Navbar from '../components/Navbar';
 
 export default function Home() {
   return (
     <div className="min-h-screen bg-white">
+      <Navbar />
+      
       {/* Hero Section */}
-      <section className="bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 py-16 md:py-24">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="grid md:grid-cols-2 gap-12 items-center">
+      <section className="relative overflow-hidden bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50">
+        <div className="max-w-7xl mx-auto px-6 lg:px-8 py-20">
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
             {/* Left Content */}
-            <div className="space-y-6">
-              <div className="inline-flex items-center gap-2 text-primary font-medium text-sm">
-                <Activity className="w-4 h-4" />
-                <span>PEMANTAUAN HIPERTENSI BERBASIS AI</span>
+            <div className="space-y-8">
+              {/* Small label */}
+              <div className="inline-flex items-center gap-2 text-primary-600 text-sm font-medium tracking-wide">
+                <Activity className="w-4 h-4" strokeWidth={2.5} />
+                <span className="uppercase">PEMANTAUAN HIPERTENSI BERBASIS AI</span>
               </div>
 
-              <h1 className="text-5xl md:text-6xl font-bold text-ink leading-tight">
-                Kesehatan terpantau.{' '}
-                <span className="text-primary">Hidup lebih tenang.</span>
-              </h1>
+              {/* Headline */}
+              <div>
+                <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold leading-[1.1] text-gray-900 mb-6">
+                  Kesehatan terpantau.{' '}
+                  <span className="text-primary-600">Hidup lebih tenang.</span>
+                </h1>
+                <p className="text-xl text-gray-600 leading-relaxed">
+                  Monitor tekanan darah dengan sistem cerdas, mengelola rutinitas obat, dan membangun kebiasaan sehat bersama AI.
+                </p>
+              </div>
 
-              <p className="text-lg text-ink-lighter leading-relaxed">
-                Monitor tekanan darah dengan sistem cerdas, mengelola rutinitas obat, dan membangun kebiasaan sehat bersama AI.
-              </p>
-
+              {/* CTA Buttons */}
               <div className="flex flex-col sm:flex-row gap-4">
                 <Link
                   to="/dashboard"
-                  className="inline-flex items-center justify-center gap-2 bg-primary hover:bg-primary-dark text-white px-6 py-3 rounded-lg font-medium transition-all shadow-sm hover:shadow"
+                  className="inline-flex items-center justify-center gap-2 bg-primary-600 hover:bg-primary-700 text-white px-8 py-4 rounded-xl font-semibold text-base shadow-lg shadow-primary-600/20 transition-all hover:shadow-xl hover:shadow-primary-600/30 hover:-translate-y-0.5"
                 >
                   <span>Mulai Monitoring</span>
-                  <ArrowRight className="w-4 h-4" />
+                  <ArrowRight className="w-5 h-5" strokeWidth={2.5} />
                 </Link>
                 <Link
                   to="/obat"
-                  className="inline-flex items-center justify-center gap-2 bg-white hover:bg-gray-50 text-primary border-2 border-primary px-6 py-3 rounded-lg font-medium transition-all"
+                  className="inline-flex items-center justify-center gap-2 bg-white hover:bg-gray-50 text-primary-600 border-2 border-primary-600 px-8 py-4 rounded-xl font-semibold text-base transition-all hover:shadow-lg"
                 >
                   Kelola Obat
                 </Link>
               </div>
 
-              {/* Trust Indicators */}
-              <div className="flex items-center gap-6 pt-4 text-sm text-ink-lighter">
-                <div className="flex items-center gap-1.5">
-                  <CheckCircle className="w-4 h-4 text-success" />
-                  <span>Data aman, siap pakai kondisi Anda</span>
+              {/* Trust Badges */}
+              <div className="flex items-center gap-6 pt-4 text-sm text-gray-600">
+                <div className="flex items-center gap-2">
+                  <Shield className="w-5 h-5 text-primary-600" />
+                  <span>Data pribadi tetap terjaga kanan Anda.</span>
                 </div>
               </div>
             </div>
 
             {/* Right Side - Dashboard Preview Card */}
             <div className="relative">
-              <div className="bg-ink rounded-2xl p-6 shadow-2xl">
-                <div className="bg-white/5 rounded-lg p-4 mb-4">
-                  <div className="flex items-center justify-between mb-2">
-                    <span className="text-white/60 text-sm">RINGKASAN KESEHATAN</span>
-                    <span className="text-white/60 text-xs">Hari Jum'at • 01 Des 2026</span>
+              <div className="bg-gradient-to-br from-slate-800 via-slate-900 to-slate-950 rounded-3xl p-8 shadow-2xl">
+                {/* Header */}
+                <div className="mb-6">
+                  <div className="flex items-center justify-between mb-3">
+                    <span className="text-slate-400 text-sm font-medium uppercase tracking-wide">
+                      RINGKASAN KESEHATAN
+                    </span>
+                    <span className="text-slate-400 text-xs">
+                      Data demo • 01 Des 2026
+                    </span>
                   </div>
-                  
-                  <div className="flex items-center justify-between mb-1">
-                    <span className="text-white text-sm">Tekanan darah terbaru</span>
-                    <span className="bg-danger text-white text-xs px-2 py-1 rounded">Hipertensi Tk. 1</span>
+                  <div className="flex items-center justify-between">
+                    <span className="text-white text-sm font-medium">Tekanan darah terbaru</span>
+                    <span className="bg-red-500 text-white text-xs px-3 py-1 rounded-full font-semibold">
+                      Hipertensi Tk. 1
+                    </span>
                   </div>
                 </div>
 
                 {/* BP Display */}
-                <div className="bg-white rounded-xl p-6">
+                <div className="bg-white rounded-2xl p-8 mb-6">
                   <div className="flex items-baseline justify-center gap-3 mb-4">
-                    <div>
-                      <div className="text-6xl font-bold text-ink">150</div>
-                      <div className="text-xs text-muted text-center">Sistolik / Diastolik</div>
-                    </div>
-                    <div className="text-4xl text-ink-lighter font-light">/</div>
-                    <div>
-                      <div className="text-6xl font-bold text-ink">95</div>
-                      <div className="text-xs text-muted">mmHg</div>
-                    </div>
+                    <div className="text-7xl font-bold text-gray-900">150</div>
+                    <div className="text-5xl text-gray-400 font-light pb-2">/</div>
+                    <div className="text-7xl font-bold text-gray-900">95</div>
+                    <div className="text-base text-gray-600 font-medium self-end pb-2">mmHg</div>
                   </div>
-
-                  <div className="text-sm text-center text-muted mb-4">
-                    Sistolik / Diastolik • 78 bpm • 30 11, 00:15 WIB
-                  </div>
-
-                  {/* Mini Chart */}
-                  <div className="h-24 flex items-end gap-1">
-                    {[85, 82, 88, 90, 87, 92, 95, 90, 93, 95].map((val, i) => (
-                      <div 
-                        key={i} 
-                        className="flex-1 bg-gradient-to-t from-primary/80 to-primary/20 rounded-t"
-                        style={{ height: `${(val / 95) * 100}%` }}
-                      />
-                    ))}
+                  <div className="text-center">
+                    <p className="text-sm text-gray-600 mb-3">Sistolik / Diastolik • 78 bpm • 08.15 Wib</p>
+                    {/* Mini chart line */}
+                    <div className="h-12 flex items-end gap-1 justify-center">
+                      {[45, 48, 52, 48, 50, 55, 52, 48, 45, 50, 53, 48, 52, 50, 55].map((h, i) => (
+                        <div key={i} className="w-2 bg-primary-200 rounded-t" style={{ height: `${h}%` }}></div>
+                      ))}
+                    </div>
                   </div>
                 </div>
 
-                {/* Stats */}
-                <div className="grid grid-cols-2 gap-3 mt-4">
-                  <div className="bg-white/10 rounded-lg p-3">
-                    <div className="text-white/60 text-xs mb-1">Kepatuhan minum obat</div>
-                    <div className="text-white text-2xl font-bold">95%</div>
+                {/* Quick Stats */}
+                <div className="grid grid-cols-2 gap-4">
+                  <div className="bg-slate-800 rounded-xl p-4">
+                    <div className="text-slate-400 text-xs mb-2">Kepatuhan minum obat</div>
+                    <div className="text-white text-3xl font-bold">95%</div>
                   </div>
-                  <div className="bg-white/10 rounded-lg p-3">
-                    <div className="text-white/60 text-xs mb-1">Monitoring yang terprogram</div>
-                    <div className="text-white text-2xl font-bold">30 hari</div>
+                  <div className="bg-slate-800 rounded-xl p-4">
+                    <div className="text-slate-400 text-xs mb-2">Monitoring sejak</div>
+                    <div className="text-white text-3xl font-bold">30 hari</div>
                   </div>
                 </div>
               </div>
@@ -111,142 +113,142 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Trust Section */}
-      <section className="py-12 border-b border-line">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="grid md:grid-cols-3 gap-8">
-            <div className="flex items-center gap-4">
-              <div className="w-12 h-12 bg-blue-50 rounded-lg flex items-center justify-center flex-shrink-0">
-                <Shield className="w-6 h-6 text-primary" />
-              </div>
-              <div>
-                <div className="font-semibold text-ink">100% Data Aman</div>
-                <div className="text-sm text-muted">Privasi Anda terjaga</div>
-              </div>
-            </div>
-            <div className="flex items-center gap-4">
-              <div className="w-12 h-12 bg-blue-50 rounded-lg flex items-center justify-center flex-shrink-0">
-                <Activity className="w-6 h-6 text-primary" />
-              </div>
-              <div>
-                <div className="font-semibold text-ink">Monitoring Real-time</div>
-                <div className="text-sm text-muted">Pantau kesehatan setiap saat</div>
-              </div>
-            </div>
-            <div className="flex items-center gap-4">
-              <div className="w-12 h-12 bg-blue-50 rounded-lg flex items-center justify-center flex-shrink-0">
-                <Heart className="w-6 h-6 text-primary" />
-              </div>
-              <div>
-                <div className="font-semibold text-ink">Reminder Otomatis</div>
-                <div className="text-sm text-muted">Jangan lewatkan obat Anda</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Services Section */}
+      {/* Features Grid Section */}
       <section className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <div className="text-primary font-medium text-sm mb-2">TAPI BAGAIMANA KESEHATAN</div>
-            <h2 className="text-4xl font-bold text-ink mb-4">
-              Semua yang Anda butuhkan, terhubung dalam satu tempat.
-            </h2>
+          {/* Title */}
+          <div className="text-center mb-4">
+            <div className="inline-block text-sm font-medium text-primary-600 mb-3 uppercase tracking-wide">
+              FITUR MEMBANTU KESEHATAN
+            </div>
           </div>
+          <h2 className="text-4xl md:text-5xl font-bold text-center text-gray-900 mb-6">
+            Semua yang Anda butuhkan,{' '}
+            <br className="hidden md:block" />
+            terhubung dalam satu tempat.
+          </h2>
+          <p className="text-center text-gray-600 text-lg mb-16 max-w-3xl mx-auto">
+            Dirancang untuk memudah rutinitas harian Anda, bukan menambah kerumitan.
+          </p>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {SERVICES.map((service) => (
-              <Link
-                key={service.title}
-                to={service.link}
-                className="group bg-white border border-line hover:border-primary rounded-xl p-6 transition-all hover:shadow-lg"
-              >
-                <div className="w-12 h-12 bg-blue-50 group-hover:bg-primary rounded-xl flex items-center justify-center mb-4 transition-colors">
-                  <service.icon className="w-6 h-6 text-primary group-hover:text-white transition-colors" />
-                </div>
-                <div className="text-sm text-primary mb-2 font-medium">{service.id}</div>
-                <h3 className="font-semibold text-ink text-lg mb-2">{service.title}</h3>
-                <p className="text-sm text-muted mb-4">{service.description}</p>
-                <div className="flex items-center text-primary text-sm font-medium group-hover:gap-2 transition-all">
-                  <span>{service.cta}</span>
-                  <ArrowRight className="w-4 h-4 opacity-0 -ml-4 group-hover:opacity-100 group-hover:ml-0 transition-all" />
-                </div>
-              </Link>
-            ))}
+          {/* 4 Feature Cards */}
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-20">
+            <FeatureCard
+              number="01"
+              icon={<Activity className="w-6 h-6" />}
+              title="Monitor Tekanan Darah"
+              description="Rekam kondisi dan pembacaan tekanan darah mudah visualisasi yang real-time."
+              link="/dashboard"
+              linkText="Lihat Dashboard"
+              color="blue"
+            />
+            <FeatureCard
+              number="02"
+              icon={<Pill className="w-6 h-6" />}
+              title="Kelola Obat"
+              description="Atur jadwal minum obat dan dapatkan dan laporan efek samping real."
+              link="/obat"
+              linkText="Kelola jadwal"
+              color="green"
+            />
+            <FeatureCard
+              number="03"
+              icon={<Smartphone className="w-6 h-6" />}
+              title="Simulator IoT"
+              description="Kelola perangkaian dengan integrasi data real-time ke apps health Anda."
+              link="/simulator"
+              linkText="Coba simulator"
+              color="purple"
+            />
+            <FeatureCard
+              number="04"
+              icon={<Brain className="w-6 h-6" />}
+              title="Asisten AI"
+              description="Pahami pola kesehatan dan dapatkan rekomendasi berbasis AI Anda."
+              link="/asisten"
+              linkText="Mulai konsultasi"
+              color="pink"
+            />
           </div>
         </div>
       </section>
 
-      {/* Features Grid */}
-      <section className="py-20 bg-gray-50">
+      {/* Benefits Section with Illustration */}
+      <section className="py-20 bg-gradient-to-br from-green-50 to-blue-50">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <div className="text-primary font-medium text-sm mb-2">LEBIH DARI SEKADAR ANGKA</div>
-            <h2 className="text-4xl font-bold text-ink mb-4">
-              Pahami kesehatan Anda. Bangun kebiasaan yang baik.
-            </h2>
-          </div>
-
-          <div className="grid md:grid-cols-2 gap-8 mb-12">
-            {/* Left: Illustration */}
-            <div className="bg-gradient-to-br from-green-50 to-emerald-50 rounded-2xl p-8 flex items-center justify-center">
-              <div className="text-center">
-                <div className="w-48 h-48 mx-auto mb-6 bg-white rounded-full flex items-center justify-center shadow-lg">
-                  <Heart className="w-24 h-24 text-success" />
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
+            {/* Left - Illustration Placeholder */}
+            <div className="relative">
+              <div className="bg-white/50 backdrop-blur rounded-3xl p-12 aspect-square flex items-center justify-center">
+                <div className="text-center">
+                  <div className="w-48 h-48 mx-auto bg-gradient-to-br from-blue-100 to-green-100 rounded-full flex items-center justify-center mb-6">
+                    <Heart className="w-24 h-24 text-primary-600" />
+                  </div>
+                  <p className="text-sm text-gray-600">Ilustrasi: Dokter & Pasien</p>
                 </div>
-                <div className="text-2xl font-bold text-ink mb-2">Kesehatan Optimal</div>
-                <div className="text-muted">Pantau, analisis, perbaiki</div>
               </div>
             </div>
 
-            {/* Right: Features List */}
-            <div className="space-y-6">
-              <h3 className="text-2xl font-bold text-ink mb-6">Fitur-fitur unggulan:</h3>
-              {FEATURES_LIST.map((feature, idx) => (
-                <div key={idx} className="flex gap-4">
-                  <div className="flex-shrink-0">
-                    <CheckCircle className="w-6 h-6 text-success" />
-                  </div>
-                  <div>
-                    <div className="font-semibold text-ink mb-1">{feature.title}</div>
-                    <div className="text-sm text-muted">{feature.description}</div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Three Steps */}
-          <div className="grid md:grid-cols-3 gap-8">
-            {STEPS.map((step) => (
-              <div key={step.number} className="text-center">
-                <div className="w-16 h-16 bg-primary text-white rounded-full flex items-center justify-center mx-auto mb-4 text-2xl font-bold">
-                  {step.number}
-                </div>
-                <h4 className="font-semibold text-ink mb-2">{step.title}</h4>
-                <p className="text-sm text-muted">{step.description}</p>
+            {/* Right - Benefits List */}
+            <div>
+              <div className="inline-block text-sm font-medium text-primary-600 mb-3 uppercase tracking-wide">
+                LEBIH DARI SEKEDAR ANGKA
               </div>
-            ))}
+              <h2 className="text-4xl font-bold text-gray-900 mb-6">
+                Pahami kesehatan Anda.{' '}
+                <span className="text-primary-600">Bangun kebiasaan yang baik.</span>
+              </h2>
+
+              <div className="grid md:grid-cols-2 gap-6">
+                <BenefitItem icon={<CheckCircle2 />} title="Data Terstuktur" text="Riwayat dan historial lengkap." />
+                <BenefitItem icon={<CheckCircle2 />} title="Notifikasi Pintar" text="Reminder tepat waktu." />
+                <BenefitItem icon={<CheckCircle2 />} title="Analisis Trend" text="Kenali pola sebelum parah." />
+                <BenefitItem icon={<CheckCircle2 />} title="Laporan Kesehatan" text="Siap dibawa ke medis." />
+                <BenefitItem icon={<CheckCircle2 />} title="Real-time Monitoring" text="Akses kapan dan dimana saja." />
+                <BenefitItem icon={<CheckCircle2 />} title="Insight Personal" text="Rekomendasi sesuai kondisi Anda." />
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Final CTA */}
-      <section className="py-20 bg-ink">
-        <div className="max-w-4xl mx-auto px-6 lg:px-8 text-center">
-          <h2 className="text-4xl font-bold text-white mb-4">
+      {/* 3 Steps Section */}
+      <section className="py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-6 lg:px-8">
+          <div className="grid md:grid-cols-3 gap-8">
+            <StepCard
+              number="01"
+              title="Pantau tekanan darah"
+              description="Lihat hasil per perjalan kondisi Anda."
+            />
+            <StepCard
+              number="02"
+              title="Jaga jadwal minum obat"
+              description="Catat yang telah yang diminum."
+            />
+            <StepCard
+              number="03"
+              title="Konsul pola bersama AI"
+              description="Ambil langkah yang lebih terarah."
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* Final CTA Section */}
+      <section className="py-20 bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white">
+        <div className="max-w-4xl mx-auto px-6 text-center">
+          <h2 className="text-4xl md:text-5xl font-bold mb-6">
             Mulai dari satu langkah baik hari ini.
           </h2>
-          <p className="text-xl text-white/80 mb-8">
-            Kesehatan yang baik berawal dari rutinitas kecil yang konsisten.
+          <p className="text-xl text-slate-300 mb-8">
+            Kesehatan yang baik terukur dimulai dari pemantauan yang konsisten.
           </p>
           <Link
             to="/dashboard"
-            className="inline-flex items-center gap-2 bg-primary hover:bg-primary-light text-white px-8 py-4 rounded-lg font-medium text-lg transition-all shadow-lg hover:shadow-xl"
+            className="inline-flex items-center gap-2 bg-primary-600 hover:bg-primary-700 text-white px-8 py-4 rounded-xl font-semibold text-lg transition-all shadow-xl hover:shadow-2xl hover:-translate-y-1"
           >
-            <span>Mulai Monitoring</span>
+            Mulai Monitoring
             <ArrowRight className="w-5 h-5" />
           </Link>
         </div>
@@ -255,82 +257,52 @@ export default function Home() {
   );
 }
 
-const SERVICES = [
-  {
-    id: '01',
-    icon: Activity,
-    title: 'Monitor Tekanan Darah',
-    description: 'Riwayat lengkap dan pembacaan reksaman darah secara visual. Mudah untuk track.',
-    cta: 'Lihat Dashboard',
-    link: '/dashboard',
-  },
-  {
-    id: '02',
-    icon: Pill,
-    title: 'Kelola Obat',
-    description: 'Atur jadwal, catat obat yang digunakan, dan laporkan efek samping jika terjadi.',
-    cta: 'Kelola jadwal',
-    link: '/obat',
-  },
-  {
-    id: '03',
-    icon: Smartphone,
-    title: 'Simulator IoT',
-    description: 'Hubungi pemantauan dengan simulator atau generate data yang kamu butuhkan.',
-    cta: 'Coba simulasi',
-    link: '/simulator',
-  },
-  {
-    id: '04',
-    icon: Heart,
-    title: 'Asisten AI',
-    description: 'Pahami pola kesehatan dan dapatkan saran rekomendasi berbasis AI yang personal.',
-    cta: 'Mulai konsultasi',
-    link: '/asisten',
-  },
-];
+function FeatureCard({ number, icon, title, description, link, linkText, color }) {
+  const colorClasses = {
+    blue: 'bg-blue-50 text-blue-600',
+    green: 'bg-green-50 text-green-600',
+    purple: 'bg-purple-50 text-purple-600',
+    pink: 'bg-pink-50 text-pink-600',
+  };
 
-const FEATURES_LIST = [
-  {
-    title: 'Data Terenkripsi',
-    description: 'Kesehatan data kesehatan prioritas.',
-  },
-  {
-    title: 'Analisis Trend',
-    description: 'Aliran kualitas untuk data standar.',
-  },
-  {
-    title: 'Real-time Monitoring',
-    description: 'Akses riwayat kapan Anda.',
-  },
-  {
-    title: 'Notifikasi Pintar',
-    description: 'Pengingat otomatis untuk jadwal obat.',
-  },
-  {
-    title: 'Laporan Kesehatan',
-    description: 'Riwayat lengkap untuk check-up dokter.',
-  },
-  {
-    title: 'Insight Personal',
-    description: 'Rekomendasi saran mengenai konsultasi kehidupan.',
-  },
-];
+  return (
+    <div className="bg-white rounded-2xl p-6 border border-gray-200 hover:border-primary-300 hover:shadow-lg transition-all group">
+      <div className="text-sm font-bold text-gray-400 mb-4">{number}</div>
+      <div className={`w-12 h-12 rounded-xl ${colorClasses[color]} flex items-center justify-center mb-4 group-hover:scale-110 transition-transform`}>
+        {icon}
+      </div>
+      <h3 className="text-xl font-bold text-gray-900 mb-2">{title}</h3>
+      <p className="text-gray-600 text-sm leading-relaxed mb-4">{description}</p>
+      <Link to={link} className="inline-flex items-center gap-2 text-primary-600 hover:text-primary-700 font-medium text-sm">
+        {linkText}
+        <ArrowRight className="w-4 h-4" />
+      </Link>
+    </div>
+  );
+}
 
-const STEPS = [
-  {
-    number: '01',
-    title: 'Pantau tekanan darah',
-    description: 'Lihat dan aku pantauan kondisi hasil.',
-  },
-  {
-    number: '02',
-    title: 'Jaga jadwal minum obat',
-    description: 'Catat intake jenis yang dikonsumsi.',
-  },
-  {
-    number: '03',
-    title: 'Konsul pola bersama AI',
-    description: 'Ambil langkah yang lebih baik secara.',
-  },
-];
+function BenefitItem({ icon, title, text }) {
+  return (
+    <div className="flex items-start gap-3">
+      <div className="w-6 h-6 rounded-full bg-green-100 text-green-600 flex items-center justify-center flex-shrink-0 mt-0.5">
+        {icon}
+      </div>
+      <div>
+        <h4 className="font-semibold text-gray-900 text-sm">{title}</h4>
+        <p className="text-gray-600 text-sm">{text}</p>
+      </div>
+    </div>
+  );
+}
+
+function StepCard({ number, title, description }) {
+  return (
+    <div className="text-center p-6">
+      <div className="inline-flex items-center justify-center w-14 h-14 rounded-full bg-primary-100 text-primary-600 font-bold text-xl mb-4">
+        {number}
+      </div>
+      <h3 className="text-xl font-bold text-gray-900 mb-2">{title}</h3>
+      <p className="text-gray-600">{description}</p>
+    </div>
+  );
+}

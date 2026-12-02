@@ -6,7 +6,7 @@
 
 @layer base {
   * {
-    @apply border-border;
+    border-color: theme('colors.line');
   }
   body {
     @apply bg-background text-ink font-sans antialiased;
@@ -30,10 +30,6 @@
     @apply bg-white hover:bg-gray-50 text-primary border-2 border-primary focus:ring-primary;
   }
   
-  .btn-ghost {
-    @apply border border-line bg-white hover:bg-gray-50 hover:border-primary/40 text-ink focus:ring-primary/30;
-  }
-  
   /* Forms */
   .field {
     @apply w-full rounded-lg border border-line bg-white px-4 py-2.5 text-sm text-ink placeholder:text-muted focus:border-primary focus:ring-2 focus:ring-primary/20 transition-colors;
@@ -43,54 +39,8 @@
     @apply block text-sm font-medium text-ink mb-2;
   }
   
-  /* Cards & Panels */
+  /* Cards */
   .panel {
     @apply rounded-xl border border-line bg-white p-6 shadow-soft;
-  }
-  
-  .card {
-    @apply rounded-xl border border-line bg-white p-6 hover:shadow-card hover:border-primary/20 transition-all;
-  }
-  
-  /* Badges */
-  .badge {
-    @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium;
-  }
-  
-  .badge-success {
-    @apply bg-success-light text-success-dark border border-success;
-  }
-  
-  .badge-warning {
-    @apply bg-warning-light text-warning-dark border border-warning;
-  }
-  
-  .badge-danger {
-    @apply bg-danger-light text-danger-dark border border-danger;
-  }
-  
-  .badge-info {
-    @apply bg-info-light text-info border border-info;
-  }
-  
-  /* Loading */
-  .spinner {
-    @apply w-5 h-5 border-2 border-current border-t-transparent rounded-full animate-spin;
-  }
-}
-
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
   }
 }

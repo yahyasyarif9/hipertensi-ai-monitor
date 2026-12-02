@@ -1,449 +1,375 @@
 import { useState } from 'react';
-import { CheckCircle2, Plus, Trash2, X, Clock, AlertCircle } from 'lucide-react';
-import { api } from '../api/client';
-import { Empty, ErrorBox, Loading, fmtTime } from '../components/ui';
-import { STATUS_LABEL, normalizeStatus } from '../lib/bp';
-import { useFetch } from '../lib/useFetch';
-
-const STATUS_STYLE = { 
-  tepat: 'bg-success-light text-success-dark border-success', 
-  terlambat: 'bg-warning-light text-warning-dark border-warning', 
-  terlewat: 'bg-danger-light text-danger-dark border-danger' 
-};
-
-const load = () => Promise.all([api.meds(), api.medsToday(), api.sideEffects()]).then(([meds, today, effects]) => ({ meds, today, effects }));
+import { Pill, Plus, Clock, CheckCircle2, AlertCircle, Trash2, Calendar } from 'lucide-react';
+import { Link } from 'react-router-dom';
 
 export default function Medications() {
-  const { data, loading, error, reload } = useFetch(load, []);
-  const [busy, setBusy] = useState(null);
-  const [notice, setNotice] = useState(null);
+  const [showAddForm, setShowAddForm] = useState(false);
+  const [showEffectForm, setShowEffectForm] = useState(false);
 
-  const run = async (key, fn, okMsg) => {
-    setBusy(key); setNotice(null);
-    try { await fn(); setNotice({ ok: true, text: okMsg }); await reload(); }
-    catch (e) { setNotice({ ok: false, text: e.message }); }
-    finally { setBusy(null); }
-  };
+  const todaySchedule = [
+    { 
+      id: 1, 
+      time: '08.00', 
+      name: 'Amlodipine', 
+      dose: '5 mg - 1 tablet',
+      taken: true,
+      takenTime: '09.02 WIB'
+    },
+    { 
+      id: 2, 
+      time: '20.00', 
+      name: 'Candesartan', 
+      dose: '8 mg - 1 tablet',
+      taken: false
+    },
+  ];
 
-  if (loading && !data) return <Loading />;
-  if (error) return <ErrorBox error={error} onRetry={reload} />;
-  const { meds, today, effects } = data;
+  const myMedications = [
+    { id: 1, name: 'Amlodipine', dose: '5 mg - Setiap hari', time: '08.00 WIB' },
+    { id: 2, name: 'Candesartan', dose: '8 mg - Setiap hari', time: '20.00 WIB' },
+  ];
+
+  const sideEffectsHistory = [
+    { 
+      id: 1, 
+      medication: 'Amlodipine (5 mg)', 
+      date: '28 Nov 2026, 09.10',
+      effect: '"Pusing setelah menjadi manusia."',
+      severity: 'Ringan',
+      severityColor: 'yellow'
+    },
+    {
+      id: 2,
+      medication: 'Candesartan (8 mg)',
+      date: '24 Nov 2026, 20.45', 
+      effect: '"Muncul tekanan 30 menit serta minum obat."',
+      severity: 'Sedang',
+      severityColor: 'orange'
+    }
+  ];
 
   return (
     <div className="min-h-screen bg-background">
-      {/* Header */}
-      <div className="bg-white border-b border-line py-8">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      {/* Page Header */}
+      <div className="bg-white border-b border-line">
+        <div className="max-w-7xl mx-auto px-6 py-8">
+          <div className="flex items-start justify-between">
             <div>
-              <div className="text-primary text-sm font-medium mb-2">RUTINITAS OBAT</div>
-              <h1 className="text-4xl font-bold text-ink">Kelola Obat</h1>
-              <p className="text-muted mt-2">Jadwal yang tepat membantu Anda menjaga konsistensi setiap hari.</p>
+              <div className="text-sm font-medium text-primary-600 mb-2 uppercase tracking-wide">
+                RUTINITAS OBAT
+              </div>
+              <h1 className="text-4xl font-bold text-gray-900">Kelola Obat</h1>
+              <p className="text-gray-600 mt-2">
+                Jadwal yang jelas membantu Anda menjaga konsistensi setiap hari.
+              </p>
             </div>
-            <div className="text-sm text-ink-lighter">
-              <span>Selasa, 1 Desember 2026</span>
-              <div className="mt-1 flex gap-2">
-                <button className="text-primary hover:underline">Mode demo</button>
-                <span className="text-muted">•</span>
-                <button className="text-primary hover:underline">Data contoh</button>
+            <div className="text-right">
+              <div className="text-sm text-gray-600">Selasa, 1 Desember 2026</div>
+              <div className="flex items-center gap-2 mt-1">
+                <Link to="#" className="text-sm text-primary-600 hover:text-primary-700 font-medium">
+                  Mode demo
+                </Link>
+                <span className="text-gray-400">•</span>
+                <Link to="#" className="text-sm text-primary-600 hover:text-primary-700 font-medium">
+                  Data contoh
+                </Link>
               </div>
             </div>
           </div>
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-6 lg:px-8 py-8 space-y-8">
-        {notice && (
-          <div className={`rounded-lg px-4 py-3 text-sm font-medium ${notice.ok ? 'bg-success-light text-success-dark' : 'bg-danger-light text-danger-dark'}`}>
-            {notice.text}
-          </div>
-        )}
+      <div className="max-w-7xl mx-auto px-6 py-8">
+        <div className="grid lg:grid-cols-3 gap-8">
+          {/* Left Column - Main Content */}
+          <div className="lg:col-span-2 space-y-6">
+            {/* Today's Schedule */}
+            <div className="bg-white rounded-2xl border border-line p-8">
+              <div className="flex items-center justify-between mb-2">
+                <h2 className="text-xl font-bold text-gray-900">Jadwal hari ini</h2>
+                <span className="text-sm text-gray-600">
+                  1 dari 2 dosis diminum • Selasa, 1 Desember
+                </span>
+              </div>
+              <p className="text-sm text-gray-600 mb-6">Ketuk kartu untuk menandai sudah diminum.</p>
 
-        {/* Today's Schedule */}
-        <section>
-          <div className="mb-6">
-            <h2 className="text-2xl font-bold text-ink mb-1">Jadwal hari ini</h2>
-            <p className="text-sm text-muted">
-              1 Jan 2 dosis diminum • Selasa, 1 Desember
-            </p>
-          </div>
-
-          {today.length === 0 ? (
-            <div className="bg-white rounded-xl border border-line p-12 text-center">
-              <Empty>Belum ada jadwal. Tambahkan obat pertama di bawah.</Empty>
+              <div className="space-y-3">
+                {todaySchedule.map(med => (
+                  <TodayMedicationCard key={med.id} medication={med} />
+                ))}
+              </div>
             </div>
-          ) : (
-            <div className="grid md:grid-cols-2 gap-4">
-              {today.map((t) => {
-                const st = normalizeStatus(t.status);
-                return (
-                  <div key={t.schedule_id} className="bg-white rounded-xl border border-line p-6">
-                    <div className="flex items-start justify-between mb-4">
-                      <div>
-                        <div className="text-2xl font-bold text-ink mb-1">{t.jam_minum}</div>
-                        <div className="text-sm text-muted">WIB • Hari ini</div>
+
+            {/* My Medications List */}
+            <div className="bg-white rounded-2xl border border-line p-8">
+              <div className="flex items-center justify-between mb-6">
+                <div>
+                  <h2 className="text-xl font-bold text-gray-900">Obat saya</h2>
+                  <p className="text-sm text-gray-600 mt-1">2 obat aktif</p>
+                </div>
+              </div>
+
+              <div className="space-y-3">
+                {myMedications.map(med => (
+                  <div key={med.id} className="flex items-center justify-between p-4 bg-gray-50 rounded-xl border border-gray-200">
+                    <div className="flex items-center gap-4">
+                      <div className="w-10 h-10 rounded-lg bg-blue-100 flex items-center justify-center">
+                        <Pill className="w-5 h-5 text-blue-600" />
                       </div>
-                      {st && (
-                        <span className={`px-3 py-1 rounded-full text-sm font-medium border ${STATUS_STYLE[st]}`}>
-                          ✓ {STATUS_LABEL[st]}
-                        </span>
-                      )}
+                      <div>
+                        <h3 className="font-semibold text-gray-900">{med.name}</h3>
+                        <p className="text-sm text-gray-600">{med.dose}</p>
+                      </div>
                     </div>
-
-                    <div className="mb-4">
-                      <div className="font-semibold text-ink text-lg">{t.nama_obat}</div>
-                      <div className="text-sm text-muted">{t.dosis}</div>
-                    </div>
-
-                    {!st && (
-                      <button 
-                        className="w-full bg-primary hover:bg-primary-dark text-white px-4 py-3 rounded-lg font-medium transition-all disabled:opacity-50"
-                        disabled={busy === `dose-${t.schedule_id}`}
-                        onClick={() => run(`dose-${t.schedule_id}`, () => api.logDose(t.schedule_id), `${t.nama_obat} tercatat sudah diminum.`)}
-                      >
-                        {busy === `dose-${t.schedule_id}` ? (
-                          <span className="flex items-center justify-center gap-2">
-                            <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                            Menyimpan...
-                          </span>
-                        ) : (
-                          <span className="flex items-center justify-center gap-2">
-                            <CheckCircle2 className="w-5 h-5" />
-                            Tandai Sudah Minum
-                          </span>
-                        )}
+                    <div className="flex items-center gap-4">
+                      <div className="text-right">
+                        <div className="flex items-center gap-2 text-sm text-gray-700">
+                          <Clock className="w-4 h-4" />
+                          {med.time}
+                        </div>
+                      </div>
+                      <button className="p-2 hover:bg-gray-200 rounded-lg transition-colors">
+                        <Trash2 className="w-4 h-4 text-gray-600" />
                       </button>
-                    )}
-
-                    {st === 'tepat' && (
-                      <div className="text-sm text-muted flex items-center gap-1 mt-2">
-                        <CheckCircle2 className="w-4 h-4" />
-                        <span>Sudah diminum pukul 09.02 WIB</span>
-                      </div>
-                    )}
-                  </div>
-                );
-              })}
-            </div>
-          )}
-        </section>
-
-        <div className="grid lg:grid-cols-2 gap-8">
-          {/* Add Medication Form */}
-          <section className="bg-white rounded-xl border border-line p-6">
-            <div className="mb-6">
-              <h3 className="text-xl font-bold text-ink mb-1">Obat saya</h3>
-              <p className="text-sm text-muted">2 obat aktif</p>
-            </div>
-
-            {meds.length === 0 ? (
-              <Empty>Belum ada obat.</Empty>
-            ) : (
-              <div className="space-y-3 mb-6">
-                {meds.map((m) => (
-                  <div key={m.med_id} className="flex items-center justify-between p-4 bg-blue-50 rounded-lg group hover:bg-blue-100 transition-colors">
-                    <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 bg-primary rounded-lg flex items-center justify-center">
-                        <span className="text-white text-lg">💊</span>
-                      </div>
-                      <div>
-                        <div className="font-semibold text-ink">{m.nama_obat}</div>
-                        <div className="text-sm text-muted">{m.dosis} • Setiap hari</div>
-                        {m.jadwal && m.jadwal.length > 0 && (
-                          <div className="text-xs text-muted mt-1">
-                            {m.jadwal.map(j => j.jam_minum).join(', ')} WIB
-                          </div>
-                        )}
-                      </div>
                     </div>
-                    <button
-                      onClick={() => window.confirm(`Hapus ${m.nama_obat}?`) && run(`del-${m.med_id}`, () => api.deleteMed(m.med_id), `${m.nama_obat} dihapus.`)}
-                      className="opacity-0 group-hover:opacity-100 p-2 text-danger hover:bg-danger-light rounded-lg transition-all"
-                      disabled={busy === `del-${m.med_id}`}
-                    >
-                      <Trash2 className="w-4 h-4" />
-                    </button>
                   </div>
                 ))}
               </div>
-            )}
 
-            <div className="text-sm text-ink-lighter mb-3">
-              Jangan menghubah dosis tanpa mengajukkan izin dokter.
+              <p className="text-xs text-gray-500 mt-4">
+                Jangan menghapus dosis atau mengubah dosis tanpa arahan dokter.
+              </p>
             </div>
 
-            <AddMedForm onSubmit={(data) => run('add', () => api.addMed(data), 'Obat berhasil ditambahkan!')} busy={busy === 'add'} />
-          </section>
+            {/* Report Side Effect Form */}
+            <div className="bg-white rounded-2xl border border-line p-8">
+              <h2 className="text-xl font-bold text-gray-900 mb-6">Laporkan efek samping</h2>
+              <p className="text-sm text-gray-600 mb-6">
+                Catat keluhan agar mudah dibahas saat konsultasi.
+              </p>
 
-          {/* Side Effects Section */}
-          <section className="space-y-6">
-            {/* Report Form */}
-            <div className="bg-white rounded-xl border border-line p-6">
-              <h3 className="text-xl font-bold text-ink mb-4">Laporkan efek samping</h3>
-              <p className="text-sm text-muted mb-6">Catat keluhan agar mudah dibahas saat konsultasi.</p>
-              
-              <SideEffectForm 
-                meds={meds} 
-                onSubmit={(data) => run('effect', () => api.reportSideEffect(data), 'Efek samping tercatat!')} 
-                busy={busy === 'effect'} 
-              />
-            </div>
-
-            {/* History */}
-            <div className="bg-white rounded-xl border border-line p-6">
-              <h3 className="text-xl font-bold text-ink mb-4">Riwayat efek samping</h3>
-              
-              {effects.length === 0 ? (
-                <Empty>Belum ada efek samping yang dilaporkan.</Empty>
-              ) : (
-                <div className="space-y-3">
-                  {effects.map((e) => (
-                    <div key={e.effect_id} className="p-4 bg-gray-50 rounded-lg">
-                      <div className="flex items-start justify-between mb-2">
-                        <div className="font-semibold text-ink">{e.jenis}</div>
-                        <span className={`px-2 py-1 rounded text-xs font-medium ${
-                          e.keparahan === 'ringan' ? 'bg-info-light text-info' :
-                          e.keparahan === 'sedang' ? 'bg-warning-light text-warning-dark' :
-                          'bg-danger-light text-danger-dark'
-                        }`}>
-                          {e.keparahan}
-                        </span>
-                      </div>
-                      <div className="text-sm text-muted mb-1">{e.obat}</div>
-                      <div className="text-xs text-muted">{fmtTime(e.waktu)}</div>
-                      {e.catatan && (
-                        <div className="text-sm text-ink-lighter mt-2 italic">"{e.catatan}"</div>
-                      )}
-                    </div>
-                  ))}
+              <form className="space-y-4">
+                <div>
+                  <label className="label">Obat yang dikonsumsi *</label>
+                  <select className="field">
+                    <option>Pilih obat</option>
+                    <option>Amlodipine</option>
+                    <option>Candesartan</option>
+                  </select>
                 </div>
-              )}
+
+                <div className="grid grid-cols-2 gap-4">
+                  <div>
+                    <label className="label">Gejala *</label>
+                    <input 
+                      type="text" 
+                      placeholder="Contoh: Pusing, batuk kering"
+                      className="field"
+                    />
+                  </div>
+                  <div>
+                    <label className="label">Tingkat keparahan *</label>
+                    <select className="field">
+                      <option>Pilih tingkat keparahan</option>
+                      <option>Ringan</option>
+                      <option>Sedang</option>
+                      <option>Berat</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div>
+                  <label className="label">Catatan (opsional)</label>
+                  <textarea 
+                    className="field" 
+                    rows="3"
+                    placeholder="Kapan dan bagaimana keluhan muncul?"
+                  ></textarea>
+                </div>
+
+                <div className="flex items-center gap-3">
+                  <button type="submit" className="btn-primary flex-1">
+                    Simpan Laporan
+                  </button>
+                </div>
+              </form>
+
+              <p className="text-xs text-gray-500 mt-4">
+                Keluhan berat? Segera set bantuan medis.
+              </p>
             </div>
-          </section>
+
+            {/* Side Effects History */}
+            <div className="bg-white rounded-2xl border border-line p-8">
+              <h2 className="text-xl font-bold text-gray-900 mb-6">Riwayat efek samping</h2>
+
+              <div className="space-y-3">
+                {sideEffectsHistory.map(effect => (
+                  <SideEffectCard key={effect.id} effect={effect} />
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* Right Sidebar */}
+          <div className="space-y-6">
+            {/* Add Medication Form */}
+            <div className="bg-white rounded-2xl border border-line p-6">
+              <h3 className="font-bold text-gray-900 mb-4">Tambah jadwal obat</h3>
+              <p className="text-sm text-gray-600 mb-6">
+                Sesuaikan dengan resep dokter Anda.
+              </p>
+
+              <form className="space-y-4">
+                <div>
+                  <label className="label">Nama obat *</label>
+                  <input 
+                    type="text" 
+                    placeholder="Contoh: Amlodipine"
+                    className="field"
+                  />
+                </div>
+
+                <div>
+                  <label className="label">Dosis *</label>
+                  <input 
+                    type="text" 
+                    placeholder="Contoh: 5 mg"
+                    className="field"
+                  />
+                </div>
+
+                <div>
+                  <label className="label">Jam minum *</label>
+                  <input 
+                    type="time" 
+                    className="field"
+                    defaultValue="08:00"
+                  />
+                </div>
+
+                <div className="pt-2">
+                  <button className="text-sm text-primary-600 hover:text-primary-700 font-medium flex items-center gap-1">
+                    <Plus className="w-4 h-4" />
+                    Tambah jam lain
+                  </button>
+                  <p className="text-xs text-gray-500 mt-2">
+                    Minimum satu jam  minum. Anda bisa tambah lebih bila perlu.
+                  </p>
+                </div>
+
+                <button type="submit" className="btn-primary w-full flex items-center justify-center gap-2">
+                  <Plus className="w-4 h-4" />
+                  Simpan Jadwal
+                </button>
+              </form>
+            </div>
+
+            {/* Stats Card */}
+            <div className="bg-gradient-to-br from-primary-600 to-primary-700 rounded-2xl p-6 text-white">
+              <h3 className="font-bold mb-4">Kepatuhan minggu ini</h3>
+              <div className="text-5xl font-bold mb-2">93%</div>
+              <div className="w-full bg-white/20 rounded-full h-2 mb-4">
+                <div className="bg-white h-2 rounded-full" style={{ width: '93%' }}></div>
+              </div>
+              <div className="text-sm opacity-90">
+                <p className="mb-2">Konsistensi yang bagus!</p>
+                <p>Teruskan rutinitas untuk hasil terbaik.</p>
+              </div>
+            </div>
+
+            {/* Tips Card */}
+            <div className="bg-blue-50 border border-blue-200 rounded-xl p-6">
+              <div className="flex items-start gap-3">
+                <div className="w-10 h-10 rounded-lg bg-blue-100 flex items-center justify-center flex-shrink-0">
+                  <AlertCircle className="w-5 h-5 text-blue-600" />
+                </div>
+                <div>
+                  <h3 className="font-semibold text-blue-900 mb-2">Tips Aman</h3>
+                  <ul className="text-sm text-blue-800 space-y-2">
+                    <li>• Simpan di tempat sejuk dan kering</li>
+                    <li>• Jangan berbagi dengan orang lain</li>
+                    <li>• Periksa tanggal kedaluwarsa</li>
+                    <li>• Konsultasi untuk ubah dosis</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
   );
 }
 
-function AddMedForm({ onSubmit, busy }) {
-  const [name, setName] = useState('');
-  const [dose, setDose] = useState('');
-  const [times, setTimes] = useState(['08:00']);
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    if (!name.trim() || !dose.trim() || times.length === 0) return;
-    onSubmit({ nama_obat: name, dosis: dose, jam_minum: times });
-    setName(''); setDose(''); setTimes(['08:00']);
-  };
+function TodayMedicationCard({ medication }) {
+  const { time, name, dose, taken, takenTime } = medication;
 
   return (
-    <details className="group">
-      <summary className="cursor-pointer list-none">
-        <div className="flex items-center justify-center gap-2 bg-white hover:bg-gray-50 text-primary border-2 border-primary px-4 py-3 rounded-lg font-medium transition-all">
-          <Plus className="w-5 h-5" />
-          <span>Tambah jadwal obat</span>
-        </div>
-      </summary>
-
-      <form onSubmit={handleSubmit} className="mt-6 space-y-4 bg-blue-50 p-6 rounded-lg">
-        <div className="text-sm font-medium text-ink mb-4">Sesuaikan dengan resep dokter Anda.</div>
-
-        <div>
-          <label className="block text-sm font-medium text-ink mb-2">
-            Nama obat *
-          </label>
-          <input
-            type="text"
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            placeholder="Contoh: Amlodipine"
-            className="w-full px-4 py-2.5 border border-line rounded-lg focus:ring-2 focus:ring-primary focus:border-primary"
-            required
-            minLength={2}
-          />
-        </div>
-
-        <div>
-          <label className="block text-sm font-medium text-ink mb-2">
-            Dosis *
-          </label>
-          <input
-            type="text"
-            value={dose}
-            onChange={(e) => setDose(e.target.value)}
-            placeholder="Contoh: 5 mg"
-            className="w-full px-4 py-2.5 border border-line rounded-lg focus:ring-2 focus:ring-primary focus:border-primary"
-            required
-            minLength={1}
-          />
-        </div>
-
-        <div>
-          <label className="block text-sm font-medium text-ink mb-2">
-            Jam minum *
-          </label>
-          <div className="text-xs text-muted mb-2">
-            Minimal satu jam wajib. Anda bisa menambahkan lebih jika satu waktu.
+    <div className={`p-5 rounded-xl border-2 transition-all cursor-pointer ${
+      taken
+        ? 'bg-green-50 border-green-300'
+        : 'bg-white border-gray-200 hover:border-primary-300'
+    }`}>
+      <div className="flex items-center justify-between">
+        <div className="flex items-center gap-4">
+          <div className={`w-12 h-12 rounded-xl flex items-center justify-center ${
+            taken ? 'bg-green-500' : 'bg-gray-100'
+          }`}>
+            {taken ? (
+              <CheckCircle2 className="w-6 h-6 text-white" />
+            ) : (
+              <Pill className="w-6 h-6 text-gray-400" />
+            )}
           </div>
-          <div className="space-y-2">
-            {times.map((time, idx) => (
-              <div key={idx} className="flex gap-2">
-                <input
-                  type="time"
-                  value={time}
-                  onChange={(e) => {
-                    const newTimes = [...times];
-                    newTimes[idx] = e.target.value;
-                    setTimes(newTimes);
-                  }}
-                  className="flex-1 px-4 py-2.5 border border-line rounded-lg focus:ring-2 focus:ring-primary focus:border-primary"
-                  required
-                />
-                {times.length > 1 && (
-                  <button
-                    type="button"
-                    onClick={() => setTimes(times.filter((_, i) => i !== idx))}
-                    className="p-2.5 text-danger hover:bg-danger-light rounded-lg transition-colors"
-                  >
-                    <X className="w-5 h-5" />
-                  </button>
-                )}
-              </div>
-            ))}
+          <div>
+            <div className="flex items-center gap-3 mb-1">
+              <span className="font-bold text-gray-900 text-lg">{time}</span>
+              <span className="text-sm text-gray-600">WIB - Hari ini</span>
+            </div>
+            <h3 className="font-semibold text-gray-900">{name}</h3>
+            <p className="text-sm text-gray-600">{dose}</p>
           </div>
-          <button
-            type="button"
-            onClick={() => setTimes([...times, '20:00'])}
-            className="mt-3 text-primary hover:underline text-sm font-medium flex items-center gap-1"
-          >
-            <Plus className="w-4 h-4" />
-            Tambah jam lain
-          </button>
         </div>
-
-        <button
-          type="submit"
-          disabled={busy}
-          className="w-full bg-primary hover:bg-primary-dark text-white px-4 py-3 rounded-lg font-medium transition-all disabled:opacity-50 flex items-center justify-center gap-2"
-        >
-          {busy ? (
-            <>
-              <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-              Menyimpan...
-            </>
-          ) : (
-            <>
-              <Plus className="w-5 h-5" />
-              Simpan Jadwal
-            </>
-          )}
-        </button>
-      </form>
-    </details>
+        
+        {taken ? (
+          <div className="text-right">
+            <span className="inline-flex items-center gap-1 text-sm font-semibold text-green-700 bg-green-100 px-3 py-1 rounded-full">
+              ✓ Tepat Waktu
+            </span>
+            <p className="text-xs text-gray-600 mt-1">Sudah diminum pukul {takenTime}</p>
+          </div>
+        ) : (
+          <span className="inline-flex items-center gap-1 text-sm font-medium text-gray-600 bg-gray-100 px-3 py-1.5 rounded-lg">
+            Belum Minum
+          </span>
+        )}
+      </div>
+    </div>
   );
 }
 
-function SideEffectForm({ meds, onSubmit, busy }) {
-  const [medId, setMedId] = useState('');
-  const [symptom, setSymptom] = useState('');
-  const [severity, setSeverity] = useState('ringan');
-  const [note, setNote] = useState('');
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    if (!medId || !symptom.trim()) return;
-    onSubmit({ med_id: parseInt(medId), jenis: symptom, keparahan: severity, catatan: note });
-    setMedId(''); setSymptom(''); setSeverity('ringan'); setNote('');
+function SideEffectCard({ effect }) {
+  const severityColors = {
+    yellow: { bg: 'bg-yellow-50', border: 'border-yellow-200', badge: 'bg-yellow-100 text-yellow-700' },
+    orange: { bg: 'bg-orange-50', border: 'border-orange-200', badge: 'bg-orange-100 text-orange-700' },
+    red: { bg: 'bg-red-50', border: 'border-red-200', badge: 'bg-red-100 text-red-700' }
   };
 
-  if (meds.length === 0) {
-    return (
-      <div className="text-sm text-muted py-4">
-        Tambahkan obat dulu agar efek samping bisa dikaitkan.
-      </div>
-    );
-  }
+  const colors = severityColors[effect.severityColor];
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-4">
-      <div>
-        <label className="block text-sm font-medium text-ink mb-2">
-          Obat yang dicurigai *
-        </label>
-        <select
-          value={medId}
-          onChange={(e) => setMedId(e.target.value)}
-          className="w-full px-4 py-2.5 border border-line rounded-lg focus:ring-2 focus:ring-primary focus:border-primary"
-          required
-        >
-          <option value="">Pilih obat</option>
-          {meds.map((m) => (
-            <option key={m.med_id} value={m.med_id}>
-              {m.nama_obat} ({m.dosis})
-            </option>
-          ))}
-        </select>
+    <div className={`p-5 rounded-xl border ${colors.bg} ${colors.border}`}>
+      <div className="flex items-start justify-between mb-3">
+        <div>
+          <h4 className="font-semibold text-gray-900">{effect.medication}</h4>
+          <p className="text-xs text-gray-600 mt-1">{effect.date}</p>
+        </div>
+        <span className={`text-xs px-3 py-1 rounded-full font-semibold ${colors.badge}`}>
+          {effect.severity}
+        </span>
       </div>
-
-      <div>
-        <label className="block text-sm font-medium text-ink mb-2">
-          Gejala *
-        </label>
-        <input
-          type="text"
-          value={symptom}
-          onChange={(e) => setSymptom(e.target.value)}
-          placeholder="Contoh: Pusing, batuk kering"
-          className="w-full px-4 py-2.5 border border-line rounded-lg focus:ring-2 focus:ring-primary focus:border-primary"
-          required
-        />
-      </div>
-
-      <div>
-        <label className="block text-sm font-medium text-ink mb-2">
-          Tingkat keparahan *
-        </label>
-        <select
-          value={severity}
-          onChange={(e) => setSeverity(e.target.value)}
-          className="w-full px-4 py-2.5 border border-line rounded-lg focus:ring-2 focus:ring-primary focus:border-primary"
-        >
-          <option value="ringan">Pilih tingkat keparahan</option>
-          <option value="ringan">Ringan</option>
-          <option value="sedang">Sedang</option>
-          <option value="berat">Berat</option>
-        </select>
-      </div>
-
-      <div>
-        <label className="block text-sm font-medium text-ink mb-2">
-          Catatan (opsional)
-        </label>
-        <textarea
-          value={note}
-          onChange={(e) => setNote(e.target.value)}
-          placeholder="Deskripsikan gejala lebih detail..."
-          rows={3}
-          className="w-full px-4 py-2.5 border border-line rounded-lg focus:ring-2 focus:ring-primary focus:border-primary resize-none"
-        />
-      </div>
-
-      <button
-        type="submit"
-        disabled={busy}
-        className="w-full bg-primary hover:bg-primary-dark text-white px-4 py-3 rounded-lg font-medium transition-all disabled:opacity-50 flex items-center justify-center gap-2"
-      >
-        {busy ? (
-          <>
-            <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-            Mengirim...
-          </>
-        ) : (
-          'Simpan Laporan'
-        )}
-      </button>
-    </form>
+      <p className="text-sm text-gray-700 italic">{effect.effect}</p>
+    </div>
   );
 }
