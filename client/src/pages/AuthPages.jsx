@@ -16,7 +16,6 @@ async function apiPost(path, body) {
   return data;
 }
 
-// ─── LOGIN PAGE ───────────────────────────────────────────────
 export function LoginPage() {
   const { login } = useAuth();
   const navigate = useNavigate();
@@ -24,6 +23,8 @@ export function LoginPage() {
   const [showPass, setShowPass] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+
+  console.log('LoginPage rendered'); // Debug log
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -41,43 +42,42 @@ export function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50 relative overflow-hidden flex items-center justify-center px-4 py-12">
+    <div style={{ minHeight: '100vh', backgroundImage: 'linear-gradient(to bottom right, rgb(219, 234, 254), rgb(243, 232, 255), rgb(253, 242, 248))', position: 'relative', overflow: 'hidden', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '1rem' }}>
       {/* Animated Background Blobs */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-20 left-10 w-96 h-96 bg-purple-200 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob"></div>
-        <div className="absolute top-40 right-10 w-96 h-96 bg-blue-200 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob animation-delay-2000"></div>
-        <div className="absolute -bottom-8 left-1/2 w-96 h-96 bg-pink-200 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob animation-delay-4000"></div>
+      <div style={{ position: 'absolute', inset: 0, overflow: 'hidden', pointerEvents: 'none' }}>
+        <div style={{ position: 'absolute', top: '5rem', left: '2.5rem', width: '24rem', height: '24rem', backgroundColor: 'rgb(196, 181, 253)', borderRadius: '9999px', mixBlendMode: 'multiply', filter: 'blur(3rem)', opacity: 0.3 }}></div>
+        <div style={{ position: 'absolute', top: '10rem', right: '2.5rem', width: '24rem', height: '24rem', backgroundColor: 'rgb(191, 219, 254)', borderRadius: '9999px', mixBlendMode: 'multiply', filter: 'blur(3rem)', opacity: 0.3 }}></div>
+        <div style={{ position: 'absolute', bottom: '-2rem', left: '50%', width: '24rem', height: '24rem', backgroundColor: 'rgb(249, 168, 212)', borderRadius: '9999px', mixBlendMode: 'multiply', filter: 'blur(3rem)', opacity: 0.3 }}></div>
       </div>
 
-      <div className="w-full max-w-md relative z-10">
+      <div style={{ width: '100%', maxWidth: '28rem', position: 'relative', zIndex: 10 }}>
         {/* Logo */}
-        <div className="mb-8 text-center animate-fade-in-up">
-          <Link to="/" className="inline-flex items-center gap-3 group">
-            <div className="w-12 h-12 bg-gradient-to-br from-blue-600 to-purple-600 rounded-xl flex items-center justify-center shadow-lg group-hover:shadow-xl transition-all group-hover:scale-110">
-              <Activity className="w-6 h-6 text-white" />
+        <div style={{ marginBottom: '2rem', textAlign: 'center' }}>
+          <Link to="/" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.75rem', textDecoration: 'none' }}>
+            <div style={{ width: '3rem', height: '3rem', backgroundImage: 'linear-gradient(to bottom right, rgb(37, 99, 235), rgb(147, 51, 234))', borderRadius: '0.75rem', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 10px 15px -3px rgba(0, 0, 0, 0.1)' }}>
+              <Activity style={{ width: '1.5rem', height: '1.5rem', color: 'white' }} />
             </div>
-            <span className="font-bold text-lg text-gray-900">PantauSehat</span>
+            <span style={{ fontWeight: 'bold', fontSize: '1.125rem', color: 'rgb(17, 24, 39)' }}>PantauSehat</span>
           </Link>
-          <h1 className="mt-6 text-3xl font-bold bg-gradient-to-r from-purple-600 via-blue-600 to-pink-600 bg-clip-text text-transparent">Selamat Datang Kembali</h1>
-          <p className="mt-2 text-sm text-gray-600">Masuk ke akun Anda untuk melanjutkan</p>
+          <h1 style={{ marginTop: '1.5rem', fontSize: '1.875rem', fontWeight: 'bold', backgroundImage: 'linear-gradient(to right, rgb(147, 51, 234), rgb(37, 99, 235), rgb(236, 72, 153))', backgroundClip: 'text', WebkitBackgroundClip: 'text', color: 'transparent' }}>Selamat Datang Kembali</h1>
+          <p style={{ marginTop: '0.5rem', fontSize: '0.875rem', color: 'rgb(75, 85, 99)' }}>Masuk ke akun Anda untuk melanjutkan</p>
         </div>
 
         {/* Form Card */}
-        <div className="relative group animate-fade-in-up" style={{ animationDelay: '100ms' }}>
-          <div className="absolute -inset-1 bg-gradient-to-r from-purple-600 via-blue-600 to-pink-600 rounded-3xl blur-lg opacity-20 group-hover:opacity-40 transition duration-1000"></div>
-          <div className="relative backdrop-blur-xl bg-white/90 rounded-3xl shadow-2xl p-8 border border-white/20">
+        <div style={{ position: 'relative' }}>
+          <div style={{ backdropFilter: 'blur(1.5rem)', backgroundColor: 'rgba(255, 255, 255, 0.9)', borderRadius: '1.5rem', boxShadow: '0 20px 25px -5px rgba(0, 0, 0, 0.1)', padding: '2rem', border: '1px solid rgba(255, 255, 255, 0.2)' }}>
             {error && (
-              <div className="mb-4 rounded-xl bg-red-100/80 border border-red-200 px-4 py-3 text-sm text-red-700 font-medium backdrop-blur-sm">
+              <div style={{ marginBottom: '1rem', borderRadius: '0.75rem', backgroundColor: 'rgba(254, 226, 226, 0.5)', border: '1px solid rgb(254, 202, 202)', padding: '0.75rem 1rem', fontSize: '0.875rem', color: 'rgb(185, 28, 28)', fontWeight: 500, backdropFilter: 'blur(0.5rem)' }}>
                 {error}
               </div>
             )}
 
-            <form onSubmit={handleSubmit} className="space-y-5">
+            <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
               <div>
-                <label className="block text-sm font-semibold text-gray-900 mb-2">Email</label>
+                <label style={{ display: 'block', fontSize: '0.875rem', fontWeight: 600, color: 'rgb(17, 24, 39)', marginBottom: '0.5rem' }}>Email</label>
                 <input
                   type="email"
-                  className="w-full backdrop-blur-md bg-white/60 border border-white/40 rounded-xl px-4 py-3 text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+                  style={{ width: '100%', backdropFilter: 'blur(0.75rem)', backgroundColor: 'rgba(255, 255, 255, 0.6)', border: '1px solid rgba(255, 255, 255, 0.4)', borderRadius: '0.75rem', padding: '0.75rem 1rem', color: 'rgb(17, 24, 39)', fontSize: '1rem' }}
                   placeholder="nama@email.com"
                   required
                   autoComplete="email"
@@ -87,11 +87,11 @@ export function LoginPage() {
               </div>
 
               <div>
-                <label className="block text-sm font-semibold text-gray-900 mb-2">Password</label>
-                <div className="relative">
+                <label style={{ display: 'block', fontSize: '0.875rem', fontWeight: 600, color: 'rgb(17, 24, 39)', marginBottom: '0.5rem' }}>Password</label>
+                <div style={{ position: 'relative' }}>
                   <input
                     type={showPass ? 'text' : 'password'}
-                    className="w-full backdrop-blur-md bg-white/60 border border-white/40 rounded-xl px-4 py-3 pr-12 text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+                    style={{ width: '100%', backdropFilter: 'blur(0.75rem)', backgroundColor: 'rgba(255, 255, 255, 0.6)', border: '1px solid rgba(255, 255, 255, 0.4)', borderRadius: '0.75rem', padding: '0.75rem 1rem', paddingRight: '3rem', color: 'rgb(17, 24, 39)', fontSize: '1rem' }}
                     placeholder="Password Anda"
                     required
                     autoComplete="current-password"
@@ -100,54 +100,60 @@ export function LoginPage() {
                   />
                   <button
                     type="button"
-                    className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-700 transition-colors"
+                    style={{ position: 'absolute', right: '1rem', top: '50%', transform: 'translateY(-50%)', background: 'none', border: 'none', cursor: 'pointer', color: 'rgb(107, 114, 128)' }}
                     onClick={() => setShowPass(!showPass)}
                   >
-                    {showPass ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
+                    {showPass ? <EyeOff style={{ width: '1.25rem', height: '1.25rem' }} /> : <Eye style={{ width: '1.25rem', height: '1.25rem' }} />}
                   </button>
                 </div>
               </div>
 
               <button
                 type="submit"
-                className="w-full backdrop-blur-xl bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-bold py-3 rounded-xl shadow-lg hover:shadow-xl transition-all transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed"
+                style={{ width: '100%', backdropFilter: 'blur(1.5rem)', backgroundImage: loading ? '' : 'linear-gradient(to right, rgb(37, 99, 235), rgb(147, 51, 234))', backgroundColor: loading ? 'rgb(37, 99, 235)' : '', color: 'white', fontWeight: 'bold', padding: '0.75rem', borderRadius: '0.75rem', border: 'none', cursor: 'pointer', boxShadow: '0 10px 15px -3px rgba(0, 0, 0, 0.1)', fontSize: '1rem' }}
                 disabled={loading}
               >
                 {loading ? (
-                  <span className="flex items-center justify-center gap-2">
-                    <span className="h-5 w-5 animate-spin rounded-full border-2 border-white border-t-transparent" />
+                  <span style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem' }}>
+                    <span style={{ width: '1.25rem', height: '1.25rem', border: '2px solid white', borderTopColor: 'transparent', borderRadius: '50%', animation: 'spin 0.6s linear infinite' }} />
                     Memproses...
                   </span>
                 ) : (
-                  <span className="flex items-center justify-center gap-2">
-                    <LogIn className="w-5 h-5" /> Masuk
+                  <span style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem' }}>
+                    <LogIn style={{ width: '1.25rem', height: '1.25rem' }} /> Masuk
                   </span>
                 )}
               </button>
             </form>
 
-            <p className="mt-5 text-center text-sm text-gray-600">
+            <p style={{ marginTop: '1.25rem', textAlign: 'center', fontSize: '0.875rem', color: 'rgb(75, 85, 99)' }}>
               Belum punya akun?{' '}
-              <Link to="/register" className="font-bold text-blue-600 hover:text-blue-700 transition-colors">
+              <Link to="/register" style={{ fontWeight: 'bold', color: 'rgb(37, 99, 235)', textDecoration: 'none' }}>
                 Daftar di sini
               </Link>
             </p>
 
             {/* Demo hint */}
-            <div className="mt-4 rounded-xl backdrop-blur-md bg-blue-100/50 border border-blue-200/50 p-3 text-xs text-blue-700">
+            <div style={{ marginTop: '1rem', borderRadius: '0.75rem', backdropFilter: 'blur(0.75rem)', backgroundColor: 'rgba(219, 234, 254, 0.5)', border: '1px solid rgba(191, 219, 254, 0.5)', padding: '0.75rem', fontSize: '0.75rem', color: 'rgb(29, 78, 216)' }}>
               <strong>Tips:</strong> Gunakan akun demo yang sudah ada, atau{' '}
-              <Link to="/register" className="font-bold underline hover:text-blue-800">daftar baru</Link>.
+              <Link to="/register" style={{ fontWeight: 'bold', textDecoration: 'underline', color: 'rgb(29, 78, 216)' }}>daftar baru</Link>.
             </div>
           </div>
         </div>
 
         {/* Footer Link */}
-        <div className="mt-6 text-center animate-fade-in-up" style={{ animationDelay: '200ms' }}>
-          <Link to="/" className="text-sm text-gray-600 hover:text-gray-900 font-medium transition-colors">
+        <div style={{ marginTop: '1.5rem', textAlign: 'center' }}>
+          <Link to="/" style={{ fontSize: '0.875rem', color: 'rgb(75, 85, 99)', textDecoration: 'none', fontWeight: 500 }}>
             ← Kembali ke Beranda
           </Link>
         </div>
       </div>
+
+      <style>{`
+        @keyframes spin {
+          to { transform: rotate(360deg); }
+        }
+      `}</style>
     </div>
   );
 }
@@ -169,6 +175,8 @@ export function RegisterPage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
+  console.log('RegisterPage rendered'); // Debug log
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
@@ -187,168 +195,101 @@ export function RegisterPage() {
   const set = (key) => (e) => setForm({ ...form, [key]: e.target.value });
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50 relative overflow-hidden py-12">
+    <div style={{ minHeight: '100vh', backgroundImage: 'linear-gradient(to bottom right, rgb(219, 234, 254), rgb(243, 232, 255), rgb(253, 242, 248))', position: 'relative', overflow: 'hidden', paddingTop: '3rem', paddingBottom: '3rem' }}>
       {/* Animated Background Blobs */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-20 left-10 w-96 h-96 bg-purple-200 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob"></div>
-        <div className="absolute top-40 right-10 w-96 h-96 bg-blue-200 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob animation-delay-2000"></div>
-        <div className="absolute -bottom-8 left-1/2 w-96 h-96 bg-pink-200 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob animation-delay-4000"></div>
+      <div style={{ position: 'absolute', inset: 0, overflow: 'hidden', pointerEvents: 'none' }}>
+        <div style={{ position: 'absolute', top: '5rem', left: '2.5rem', width: '24rem', height: '24rem', backgroundColor: 'rgb(196, 181, 253)', borderRadius: '9999px', mixBlendMode: 'multiply', filter: 'blur(3rem)', opacity: 0.3 }}></div>
+        <div style={{ position: 'absolute', top: '10rem', right: '2.5rem', width: '24rem', height: '24rem', backgroundColor: 'rgb(191, 219, 254)', borderRadius: '9999px', mixBlendMode: 'multiply', filter: 'blur(3rem)', opacity: 0.3 }}></div>
+        <div style={{ position: 'absolute', bottom: '-2rem', left: '50%', width: '24rem', height: '24rem', backgroundColor: 'rgb(249, 168, 212)', borderRadius: '9999px', mixBlendMode: 'multiply', filter: 'blur(3rem)', opacity: 0.3 }}></div>
       </div>
 
-      <div className="max-w-2xl mx-auto px-4 relative z-10">
+      <div style={{ maxWidth: '48rem', margin: '0 auto', padding: '0 1rem', position: 'relative', zIndex: 10 }}>
         {/* Logo */}
-        <div className="mb-8 text-center animate-fade-in-up">
-          <Link to="/" className="inline-flex items-center gap-3 group">
-            <div className="w-12 h-12 bg-gradient-to-br from-blue-600 to-purple-600 rounded-xl flex items-center justify-center shadow-lg group-hover:shadow-xl transition-all group-hover:scale-110">
-              <Activity className="w-6 h-6 text-white" />
+        <div style={{ marginBottom: '2rem', textAlign: 'center' }}>
+          <Link to="/" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.75rem', textDecoration: 'none' }}>
+            <div style={{ width: '3rem', height: '3rem', backgroundImage: 'linear-gradient(to bottom right, rgb(37, 99, 235), rgb(147, 51, 234))', borderRadius: '0.75rem', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 10px 15px -3px rgba(0, 0, 0, 0.1)' }}>
+              <Activity style={{ width: '1.5rem', height: '1.5rem', color: 'white' }} />
             </div>
-            <span className="font-bold text-lg text-gray-900">PantauSehat</span>
+            <span style={{ fontWeight: 'bold', fontSize: '1.125rem', color: 'rgb(17, 24, 39)' }}>PantauSehat</span>
           </Link>
-          <h1 className="mt-6 text-3xl font-bold bg-gradient-to-r from-purple-600 via-blue-600 to-pink-600 bg-clip-text text-transparent">Buat Akun Baru</h1>
-          <p className="mt-2 text-sm text-gray-600">Mulai perjalanan kesehatan Anda hari ini</p>
+          <h1 style={{ marginTop: '1.5rem', fontSize: '1.875rem', fontWeight: 'bold', backgroundImage: 'linear-gradient(to right, rgb(147, 51, 234), rgb(37, 99, 235), rgb(236, 72, 153))', backgroundClip: 'text', WebkitBackgroundClip: 'text', color: 'transparent' }}>Buat Akun Baru</h1>
+          <p style={{ marginTop: '0.5rem', fontSize: '0.875rem', color: 'rgb(75, 85, 99)' }}>Mulai perjalanan kesehatan Anda hari ini</p>
         </div>
 
         {/* Form Card */}
-        <div className="relative group animate-fade-in-up" style={{ animationDelay: '100ms' }}>
-          <div className="absolute -inset-1 bg-gradient-to-r from-purple-600 via-blue-600 to-pink-600 rounded-3xl blur-lg opacity-20 group-hover:opacity-40 transition duration-1000"></div>
-          <div className="relative backdrop-blur-xl bg-white/90 rounded-3xl shadow-2xl p-8 border border-white/20">
+        <div style={{ position: 'relative' }}>
+          <div style={{ backdropFilter: 'blur(1.5rem)', backgroundColor: 'rgba(255, 255, 255, 0.9)', borderRadius: '1.5rem', boxShadow: '0 20px 25px -5px rgba(0, 0, 0, 0.1)', padding: '2rem', border: '1px solid rgba(255, 255, 255, 0.2)' }}>
             {error && (
-              <div className="mb-4 rounded-xl bg-red-100/80 border border-red-200 px-4 py-3 text-sm text-red-700 font-medium backdrop-blur-sm">
+              <div style={{ marginBottom: '1rem', borderRadius: '0.75rem', backgroundColor: 'rgba(254, 226, 226, 0.5)', border: '1px solid rgb(254, 202, 202)', padding: '0.75rem 1rem', fontSize: '0.875rem', color: 'rgb(185, 28, 28)', fontWeight: 500, backdropFilter: 'blur(0.5rem)' }}>
                 {error}
               </div>
             )}
 
-            <form onSubmit={handleSubmit} className="space-y-5">
+            <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
               {/* Nama */}
               <div>
-                <label className="block text-sm font-semibold text-gray-900 mb-2">Nama Lengkap</label>
-                <input
-                  type="text"
-                  className="w-full backdrop-blur-md bg-white/60 border border-white/40 rounded-xl px-4 py-3 text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
-                  placeholder="Budi Santoso"
-                  required
-                  value={form.nama}
-                  onChange={set('nama')}
-                />
+                <label style={{ display: 'block', fontSize: '0.875rem', fontWeight: 600, color: 'rgb(17, 24, 39)', marginBottom: '0.5rem' }}>Nama Lengkap</label>
+                <input type="text" style={{ width: '100%', backdropFilter: 'blur(0.75rem)', backgroundColor: 'rgba(255, 255, 255, 0.6)', border: '1px solid rgba(255, 255, 255, 0.4)', borderRadius: '0.75rem', padding: '0.75rem 1rem', color: 'rgb(17, 24, 39)', fontSize: '1rem' }} placeholder="Budi Santoso" required value={form.nama} onChange={set('nama')} />
               </div>
 
               {/* Email */}
               <div>
-                <label className="block text-sm font-semibold text-gray-900 mb-2">Email</label>
-                <input
-                  type="email"
-                  className="w-full backdrop-blur-md bg-white/60 border border-white/40 rounded-xl px-4 py-3 text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
-                  placeholder="nama@email.com"
-                  required
-                  autoComplete="email"
-                  value={form.email}
-                  onChange={set('email')}
-                />
+                <label style={{ display: 'block', fontSize: '0.875rem', fontWeight: 600, color: 'rgb(17, 24, 39)', marginBottom: '0.5rem' }}>Email</label>
+                <input type="email" style={{ width: '100%', backdropFilter: 'blur(0.75rem)', backgroundColor: 'rgba(255, 255, 255, 0.6)', border: '1px solid rgba(255, 255, 255, 0.4)', borderRadius: '0.75rem', padding: '0.75rem 1rem', color: 'rgb(17, 24, 39)', fontSize: '1rem' }} placeholder="nama@email.com" required autoComplete="email" value={form.email} onChange={set('email')} />
               </div>
 
               {/* Password */}
               <div>
-                <label className="block text-sm font-semibold text-gray-900 mb-2">Password</label>
-                <div className="relative">
-                  <input
-                    type={showPass ? 'text' : 'password'}
-                    className="w-full backdrop-blur-md bg-white/60 border border-white/40 rounded-xl px-4 py-3 pr-12 text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
-                    placeholder="Minimal 6 karakter"
-                    required
-                    minLength={6}
-                    autoComplete="new-password"
-                    value={form.password}
-                    onChange={set('password')}
-                  />
-                  <button
-                    type="button"
-                    className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-700 transition-colors"
-                    onClick={() => setShowPass(!showPass)}
-                  >
-                    {showPass ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
+                <label style={{ display: 'block', fontSize: '0.875rem', fontWeight: 600, color: 'rgb(17, 24, 39)', marginBottom: '0.5rem' }}>Password</label>
+                <div style={{ position: 'relative' }}>
+                  <input type={showPass ? 'text' : 'password'} style={{ width: '100%', backdropFilter: 'blur(0.75rem)', backgroundColor: 'rgba(255, 255, 255, 0.6)', border: '1px solid rgba(255, 255, 255, 0.4)', borderRadius: '0.75rem', padding: '0.75rem 1rem', paddingRight: '3rem', color: 'rgb(17, 24, 39)', fontSize: '1rem' }} placeholder="Minimal 6 karakter" required minLength={6} autoComplete="new-password" value={form.password} onChange={set('password')} />
+                  <button type="button" style={{ position: 'absolute', right: '1rem', top: '50%', transform: 'translateY(-50%)', background: 'none', border: 'none', cursor: 'pointer', color: 'rgb(107, 114, 128)' }} onClick={() => setShowPass(!showPass)}>
+                    {showPass ? <EyeOff style={{ width: '1.25rem', height: '1.25rem' }} /> : <Eye style={{ width: '1.25rem', height: '1.25rem' }} />}
                   </button>
                 </div>
               </div>
 
               {/* Usia & Tinggi */}
-              <div className="grid grid-cols-2 gap-4">
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
                 <div>
-                  <label className="block text-sm font-semibold text-gray-900 mb-2">Usia (tahun)</label>
-                  <input
-                    type="number"
-                    className="w-full backdrop-blur-md bg-white/60 border border-white/40 rounded-xl px-4 py-3 text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
-                    placeholder="45"
-                    required
-                    min={1}
-                    max={120}
-                    value={form.usia}
-                    onChange={set('usia')}
-                  />
+                  <label style={{ display: 'block', fontSize: '0.875rem', fontWeight: 600, color: 'rgb(17, 24, 39)', marginBottom: '0.5rem' }}>Usia (tahun)</label>
+                  <input type="number" style={{ width: '100%', backdropFilter: 'blur(0.75rem)', backgroundColor: 'rgba(255, 255, 255, 0.6)', border: '1px solid rgba(255, 255, 255, 0.4)', borderRadius: '0.75rem', padding: '0.75rem 1rem', color: 'rgb(17, 24, 39)', fontSize: '1rem' }} placeholder="45" required min={1} max={120} value={form.usia} onChange={set('usia')} />
                 </div>
                 <div>
-                  <label className="block text-sm font-semibold text-gray-900 mb-2">Tinggi (cm)</label>
-                  <input
-                    type="number"
-                    className="w-full backdrop-blur-md bg-white/60 border border-white/40 rounded-xl px-4 py-3 text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
-                    placeholder="165"
-                    required
-                    min={50}
-                    max={250}
-                    value={form.tinggi_cm}
-                    onChange={set('tinggi_cm')}
-                  />
+                  <label style={{ display: 'block', fontSize: '0.875rem', fontWeight: 600, color: 'rgb(17, 24, 39)', marginBottom: '0.5rem' }}>Tinggi (cm)</label>
+                  <input type="number" style={{ width: '100%', backdropFilter: 'blur(0.75rem)', backgroundColor: 'rgba(255, 255, 255, 0.6)', border: '1px solid rgba(255, 255, 255, 0.4)', borderRadius: '0.75rem', padding: '0.75rem 1rem', color: 'rgb(17, 24, 39)', fontSize: '1rem' }} placeholder="165" required min={50} max={250} value={form.tinggi_cm} onChange={set('tinggi_cm')} />
                 </div>
               </div>
 
               {/* Riwayat */}
               <div>
-                <label className="block text-sm font-semibold text-gray-900 mb-2">
-                  Riwayat Penyakit <span className="font-normal text-gray-500">(opsional)</span>
-                </label>
-                <input
-                  type="text"
-                  className="w-full backdrop-blur-md bg-white/60 border border-white/40 rounded-xl px-4 py-3 text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
-                  placeholder="Contoh: Hipertensi, Diabetes"
-                  value={form.riwayat_penyakit}
-                  onChange={set('riwayat_penyakit')}
-                />
+                <label style={{ display: 'block', fontSize: '0.875rem', fontWeight: 600, color: 'rgb(17, 24, 39)', marginBottom: '0.5rem' }}>Riwayat Penyakit <span style={{ fontWeight: 'normal', color: 'rgb(107, 114, 128)' }}>(opsional)</span></label>
+                <input type="text" style={{ width: '100%', backdropFilter: 'blur(0.75rem)', backgroundColor: 'rgba(255, 255, 255, 0.6)', border: '1px solid rgba(255, 255, 255, 0.4)', borderRadius: '0.75rem', padding: '0.75rem 1rem', color: 'rgb(17, 24, 39)', fontSize: '1rem' }} placeholder="Contoh: Hipertensi, Diabetes" value={form.riwayat_penyakit} onChange={set('riwayat_penyakit')} />
               </div>
 
               {/* Gaya Hidup */}
               <div>
-                <label className="block text-sm font-semibold text-gray-900 mb-2">
-                  Gaya Hidup <span className="font-normal text-gray-500">(opsional)</span>
-                </label>
-                <input
-                  type="text"
-                  className="w-full backdrop-blur-md bg-white/60 border border-white/40 rounded-xl px-4 py-3 text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
-                  placeholder="Contoh: Kurang olahraga, suka makanan asin"
-                  value={form.gaya_hidup}
-                  onChange={set('gaya_hidup')}
-                />
+                <label style={{ display: 'block', fontSize: '0.875rem', fontWeight: 600, color: 'rgb(17, 24, 39)', marginBottom: '0.5rem' }}>Gaya Hidup <span style={{ fontWeight: 'normal', color: 'rgb(107, 114, 128)' }}>(opsional)</span></label>
+                <input type="text" style={{ width: '100%', backdropFilter: 'blur(0.75rem)', backgroundColor: 'rgba(255, 255, 255, 0.6)', border: '1px solid rgba(255, 255, 255, 0.4)', borderRadius: '0.75rem', padding: '0.75rem 1rem', color: 'rgb(17, 24, 39)', fontSize: '1rem' }} placeholder="Contoh: Kurang olahraga, suka makanan asin" value={form.gaya_hidup} onChange={set('gaya_hidup')} />
               </div>
 
-              <button
-                type="submit"
-                className="w-full backdrop-blur-xl bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-bold py-3 rounded-xl shadow-lg hover:shadow-xl transition-all transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed"
-                disabled={loading}
-              >
+              <button type="submit" style={{ width: '100%', backdropFilter: 'blur(1.5rem)', backgroundImage: loading ? '' : 'linear-gradient(to right, rgb(37, 99, 235), rgb(147, 51, 234))', backgroundColor: loading ? 'rgb(37, 99, 235)' : '', color: 'white', fontWeight: 'bold', padding: '0.75rem', borderRadius: '0.75rem', border: 'none', cursor: 'pointer', boxShadow: '0 10px 15px -3px rgba(0, 0, 0, 0.1)', fontSize: '1rem' }} disabled={loading}>
                 {loading ? (
-                  <span className="flex items-center justify-center gap-2">
-                    <span className="h-5 w-5 animate-spin rounded-full border-2 border-white border-t-transparent" />
+                  <span style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem' }}>
+                    <span style={{ width: '1.25rem', height: '1.25rem', border: '2px solid white', borderTopColor: 'transparent', borderRadius: '50%', animation: 'spin 0.6s linear infinite' }} />
                     Mendaftar...
                   </span>
                 ) : (
-                  <span className="flex items-center justify-center gap-2">
-                    <UserPlus className="w-5 h-5" /> Daftar Sekarang
+                  <span style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem' }}>
+                    <UserPlus style={{ width: '1.25rem', height: '1.25rem' }} /> Daftar Sekarang
                   </span>
                 )}
               </button>
             </form>
 
-            <p className="mt-5 text-center text-sm text-gray-600">
+            <p style={{ marginTop: '1.25rem', textAlign: 'center', fontSize: '0.875rem', color: 'rgb(75, 85, 99)' }}>
               Sudah punya akun?{' '}
-              <Link to="/login" className="font-bold text-blue-600 hover:text-blue-700 transition-colors">
+              <Link to="/login" style={{ fontWeight: 'bold', color: 'rgb(37, 99, 235)', textDecoration: 'none' }}>
                 Masuk di sini
               </Link>
             </p>
@@ -356,12 +297,18 @@ export function RegisterPage() {
         </div>
 
         {/* Footer Link */}
-        <div className="mt-6 text-center animate-fade-in-up" style={{ animationDelay: '200ms' }}>
-          <Link to="/" className="text-sm text-gray-600 hover:text-gray-900 font-medium transition-colors">
+        <div style={{ marginTop: '1.5rem', textAlign: 'center' }}>
+          <Link to="/" style={{ fontSize: '0.875rem', color: 'rgb(75, 85, 99)', textDecoration: 'none', fontWeight: 500 }}>
             ← Kembali ke Beranda
           </Link>
         </div>
       </div>
+
+      <style>{`
+        @keyframes spin {
+          to { transform: rotate(360deg); }
+        }
+      `}</style>
     </div>
   );
 }
