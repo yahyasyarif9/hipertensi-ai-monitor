@@ -78,7 +78,7 @@ export function LoginPage() {
                 <input
                   type="email"
                   style={{ width: '100%', backdropFilter: 'blur(0.75rem)', backgroundColor: 'rgba(255, 255, 255, 0.6)', border: '1px solid rgba(255, 255, 255, 0.4)', borderRadius: '0.75rem', padding: '0.75rem 1rem', color: 'rgb(17, 24, 39)', fontSize: '1rem' }}
-                  placeholder="nama@email.com"
+                  placeholder="kelompok9@gmail.com"
                   required
                   autoComplete="email"
                   value={form.email}
@@ -235,7 +235,7 @@ export function RegisterPage() {
               {/* Email */}
               <div>
                 <label style={{ display: 'block', fontSize: '0.875rem', fontWeight: 600, color: 'rgb(17, 24, 39)', marginBottom: '0.5rem' }}>Email</label>
-                <input type="email" style={{ width: '100%', backdropFilter: 'blur(0.75rem)', backgroundColor: 'rgba(255, 255, 255, 0.6)', border: '1px solid rgba(255, 255, 255, 0.4)', borderRadius: '0.75rem', padding: '0.75rem 1rem', color: 'rgb(17, 24, 39)', fontSize: '1rem' }} placeholder="nama@email.com" required autoComplete="email" value={form.email} onChange={set('email')} />
+                <input type="email" style={{ width: '100%', backdropFilter: 'blur(0.75rem)', backgroundColor: 'rgba(255, 255, 255, 0.6)', border: '1px solid rgba(255, 255, 255, 0.4)', borderRadius: '0.75rem', padding: '0.75rem 1rem', color: 'rgb(17, 24, 39)', fontSize: '1rem' }} placeholder="kelompok9@gmail.com" required autoComplete="email" value={form.email} onChange={set('email')} />
               </div>
 
               {/* Password */}
