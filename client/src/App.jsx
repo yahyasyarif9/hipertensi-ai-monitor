@@ -15,7 +15,7 @@ function AppShell() {
   const isAuth = location.pathname === '/login' || location.pathname === '/register';
 
   return (
-    <div className="min-h-screen bg-background flex flex-col">
+    <div className={`min-h-screen flex flex-col ${!isAuth ? 'bg-background' : ''}`}>
       {!isHome && !isAuth && <Navbar />}
 
       <div className="flex-1">
