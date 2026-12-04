@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import { getRecommendation } from "../services/ai.service";
+import { getUserId } from "../api/client";
 
 function Recommendation() {
-    const user_id = 1;
+    const user_id = getUserId();
 
     const [recommendation, setRecommendation] = useState(null);
     const [loading, setLoading] = useState(true);

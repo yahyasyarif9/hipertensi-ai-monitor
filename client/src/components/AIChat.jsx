@@ -1,10 +1,11 @@
 import { useState } from "react";
 import { sendMessage } from "../services/ai.service";
+import { getUserId } from "../api/client";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 
 function AIChat() {
-    const user_id = 1;
+    const user_id = getUserId();
 
     const [prompt, setPrompt] = useState("");
     const [messages, setMessages] = useState([]);

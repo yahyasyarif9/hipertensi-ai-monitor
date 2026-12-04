@@ -6,7 +6,6 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-white">
       <Navbar />
-      
       {/* Hero Section */}
       <section className="relative overflow-hidden bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50">
         <div className="max-w-7xl mx-auto px-6 lg:px-8 py-20">
@@ -86,11 +85,10 @@ export default function Home() {
                     <div className="text-base text-gray-600 font-medium self-end pb-2">mmHg</div>
                   </div>
                   <div className="text-center">
-                    <p className="text-sm text-gray-600 mb-3">Sistolik / Diastolik • 78 bpm • 08.15 Wib</p>
-                    {/* Mini chart line */}
-                    <div className="h-12 flex items-end gap-1 justify-center">
+                    <p className="text-sm text-gray-600 mb-3">Sistolik / Diastolik • 78 bpm • 08.15 WIB</p>
+                    <div className="h-16 flex items-end gap-1 justify-center">
                       {[45, 48, 52, 48, 50, 55, 52, 48, 45, 50, 53, 48, 52, 50, 55].map((h, i) => (
-                        <div key={i} className="w-2 bg-primary-200 rounded-t" style={{ height: `${h}%` }}></div>
+                        <div key={i} className="w-2.5 bg-gradient-to-t from-primary-600/80 to-primary-200 rounded-t" style={{ height: `${h}%` }} />
                       ))}
                     </div>
                   </div>

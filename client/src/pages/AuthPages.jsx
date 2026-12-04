@@ -41,27 +41,27 @@ export function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-paper flex items-center justify-center px-4 py-12">
+    <div className="min-h-screen bg-background flex items-center justify-center px-4 py-12">
       <div className="w-full max-w-md">
         {/* Logo */}
         <div className="mb-8 text-center">
           <Link to="/" className="inline-flex items-center gap-3">
-            <div className="rounded-xl bg-brand p-3">
+            <div className="rounded-xl bg-primary p-3">
               <Heart className="h-7 w-7 text-white" />
             </div>
             <div className="text-left">
-              <p className="text-2xl font-bold text-brand">HealthsPharma</p>
-              <p className="text-xs text-muted">Monitor Hipertensi</p>
+              <p className="text-2xl font-bold text-primary">HealthsPharma</p>
+              <p className="text-xs text-gray-500">Monitor Hipertensi</p>
             </div>
           </Link>
           <h1 className="mt-6 text-2xl font-bold text-ink">Selamat Datang Kembali</h1>
-          <p className="mt-1 text-sm text-muted">Masuk ke akun Anda untuk melanjutkan</p>
+          <p className="mt-1 text-sm text-gray-600">Masuk ke akun Anda untuk melanjutkan</p>
         </div>
 
         {/* Form Card */}
         <div className="panel">
           {error && (
-            <div className="mb-4 rounded-xl bg-alarm-soft px-4 py-3 text-sm text-alarm font-medium">
+            <div className="mb-4 rounded-xl bg-danger-light px-4 py-3 text-sm text-danger-dark font-medium">
               {error}
             </div>
           )}
@@ -106,7 +106,7 @@ export function LoginPage() {
 
             <button
               type="submit"
-              className="btn-primary w-full"
+              className="btn btn-primary w-full"
               disabled={loading}
             >
               {loading ? (
@@ -122,15 +122,15 @@ export function LoginPage() {
             </button>
           </form>
 
-          <p className="mt-4 text-center text-sm text-muted">
+          <p className="mt-4 text-center text-sm text-gray-600">
             Belum punya akun?{' '}
-            <Link to="/register" className="font-semibold text-brand hover:underline">
+            <Link to="/register" className="font-semibold text-primary hover:underline">
               Daftar di sini
             </Link>
           </p>
 
           {/* Demo hint */}
-          <div className="mt-4 rounded-xl bg-brand-soft p-3 text-xs text-brand">
+          <div className="mt-4 rounded-xl bg-primary-50 p-3 text-xs text-primary">
             <strong>Demo:</strong> Gunakan akun demo yang sudah ada di database, atau{' '}
             <Link to="/register" className="font-semibold underline">daftar baru</Link>.
           </div>
@@ -175,27 +175,27 @@ export function RegisterPage() {
   const set = (key) => (e) => setForm({ ...form, [key]: e.target.value });
 
   return (
-    <div className="min-h-screen bg-paper flex items-center justify-center px-4 py-12">
+    <div className="min-h-screen bg-background flex items-center justify-center px-4 py-12">
       <div className="w-full max-w-lg">
         {/* Logo */}
         <div className="mb-8 text-center">
           <Link to="/" className="inline-flex items-center gap-3">
-            <div className="rounded-xl bg-brand p-3">
+            <div className="rounded-xl bg-primary p-3">
               <Heart className="h-7 w-7 text-white" />
             </div>
             <div className="text-left">
-              <p className="text-2xl font-bold text-brand">HealthsPharma</p>
-              <p className="text-xs text-muted">Monitor Hipertensi</p>
+              <p className="text-2xl font-bold text-primary">HealthsPharma</p>
+              <p className="text-xs text-gray-500">Monitor Hipertensi</p>
             </div>
           </Link>
           <h1 className="mt-6 text-2xl font-bold text-ink">Buat Akun Baru</h1>
-          <p className="mt-1 text-sm text-muted">Mulai perjalanan kesehatan Anda</p>
+          <p className="mt-1 text-sm text-gray-600">Mulai perjalanan kesehatan Anda</p>
         </div>
 
         {/* Form Card */}
         <div className="panel">
           {error && (
-            <div className="mb-4 rounded-xl bg-alarm-soft px-4 py-3 text-sm text-alarm font-medium">
+            <div className="mb-4 rounded-xl bg-danger-light px-4 py-3 text-sm text-danger-dark font-medium">
               {error}
             </div>
           )}
@@ -262,7 +262,7 @@ export function RegisterPage() {
               <input id="gaya" className="field" placeholder="Contoh: Kurang olahraga, suka makanan asin" value={form.gaya_hidup} onChange={set('gaya_hidup')} />
             </div>
 
-            <button type="submit" className="btn-primary w-full" disabled={loading}>
+            <button type="submit" className="btn btn-primary w-full" disabled={loading}>
               {loading ? (
                 <span className="flex items-center justify-center gap-2">
                   <span className="h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent" />
@@ -276,9 +276,9 @@ export function RegisterPage() {
             </button>
           </form>
 
-          <p className="mt-4 text-center text-sm text-muted">
+          <p className="mt-4 text-center text-sm text-gray-600">
             Sudah punya akun?{' '}
-            <Link to="/login" className="font-semibold text-brand hover:underline">
+            <Link to="/login" className="font-semibold text-primary hover:underline">
               Masuk di sini
             </Link>
           </p>
@@ -287,3 +287,4 @@ export function RegisterPage() {
     </div>
   );
 }
+

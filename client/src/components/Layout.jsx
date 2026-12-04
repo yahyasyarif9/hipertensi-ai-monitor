@@ -1,8 +1,16 @@
-import { Outlet, Link, useLocation } from 'react-router-dom';
-import { Activity } from 'lucide-react';
+import { Outlet, Link, useLocation, useNavigate } from 'react-router-dom';
+import { Activity, LogIn, LogOut, UserPlus } from 'lucide-react';
+import { useAuth } from '../contexts/AuthContext';
 
 export default function Layout() {
   const location = useLocation();
+  const navigate = useNavigate();
+  const { user, isLoggedIn, logout } = useAuth();
+
+  const handleLogout = () => {
+    logout();
+    navigate('/login');
+  };
 
   const links = [
     { to: '/', label: 'Beranda' },
@@ -45,16 +53,43 @@ export default function Layout() {
               ))}
             </nav>
 
-            {/* CTA Button */}
-            <Link
-              to="/dashboard"
-              className="hidden md:flex items-center space-x-2 bg-primary hover:bg-primary-dark text-white px-5 py-2.5 rounded-lg transition-all font-medium text-sm shadow-sm hover:shadow"
-            >
-              <span>Mulai Monitoring</span>
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-              </svg>
-            </Link>
+            {/* Auth / Account Actions */}
+            <div className="flex items-center gap-2.5">
+              {isLoggedIn ? (
+                <>
+                  <div className="hidden sm:flex items-center gap-2 rounded-lg bg-primary-50 px-3 py-1.5">
+                    <div className="flex h-7 w-7 items-center justify-center rounded-full bg-primary text-xs font-bold text-white">
+                      {user.nama?.charAt(0).toUpperCase()}
+                    </div>
+                    <span className="text-sm font-medium text-ink max-w-[140px] truncate">{user.nama}</span>
+                  </div>
+                  <button
+                    onClick={handleLogout}
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-white px-3.5 py-2 text-sm font-medium text-danger-dark hover:bg-danger-light transition-colors"
+                  >
+                    <LogOut className="w-4 h-4" />
+                    <span className="hidden sm:inline">Keluar</span>
+                  </button>
+                </>
+              ) : (
+                <>
+                  <Link
+                    to="/login"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-white px-4 py-2 text-sm font-medium text-ink hover:bg-gray-50 transition-colors"
+                  >
+                    <LogIn className="w-4 h-4" />
+                    <span>Masuk</span>
+                  </Link>
+                  <Link
+                    to="/register"
+                    className="hidden sm:inline-flex items-center gap-1.5 bg-primary hover:bg-primary-dark text-white px-4 py-2 rounded-lg transition-all font-medium text-sm shadow-sm hover:shadow"
+                  >
+                    <UserPlus className="w-4 h-4" />
+                    <span>Daftar</span>
+                  </Link>
+                </>
+              )}
+            </div>
           </div>
         </div>
 

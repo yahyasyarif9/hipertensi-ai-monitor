@@ -10,10 +10,10 @@ export function Loading({ text = 'Memuat data…' }) {
 
 export function ErrorBox({ error, onRetry }) {
   return (
-    <div className="flex flex-wrap items-center gap-3 rounded-lg border border-alarm/30 bg-alarm-soft p-4 text-sm text-alarm" role="alert">
+    <div className="flex flex-wrap items-center gap-3 rounded-lg border border-danger bg-danger-light p-4 text-sm text-danger-dark" role="alert">
       <AlertTriangle className="h-4 w-4 shrink-0" />
       <span>{error?.message || 'Data tidak bisa dimuat.'} Pastikan server berjalan, lalu coba lagi.</span>
-      {onRetry && <button onClick={onRetry} className="btn-ghost ml-auto !py-1">Coba lagi</button>}
+      {onRetry && <button onClick={onRetry} className="btn btn-ghost ml-auto !py-1">Coba lagi</button>}
     </div>
   );
 }

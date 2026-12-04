@@ -153,10 +153,13 @@ export async function getRecommendation(req, res) {
 
     } catch (error) {
         console.error("Recommendation Error:", error);
+        console.error("Error stack:", error.stack);
 
         return res.status(500).json({
             success: false,
-            message: "Gagal membuat rekomendasi"
+            message: "Gagal membuat rekomendasi",
+            error: error.message,
+            details: process.env.NODE_ENV === 'development' ? error.stack : undefined
         });
     }
 }

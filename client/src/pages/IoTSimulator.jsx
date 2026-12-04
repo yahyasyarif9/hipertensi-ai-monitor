@@ -1,82 +1,173 @@
-import { useState } from 'react';
-import { Smartphone, Zap, TrendingUp, TrendingDown, Activity, AlertCircle, ArrowRight, CheckCircle2 } from 'lucide-react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { Activity, AlertCircle, AlertTriangle, ArrowRight, CheckCircle2, HeartPulse, Pill, TrendingDown, TrendingUp } from 'lucide-react';
+import { api } from '../api/client';
+import { getCategory } from '../lib/bp';
+
+const RESULT_THEME = {
+  normal: {
+    box: 'bg-success-light/60 border border-success/30',
+    title: 'text-success-dark',
+    divider: 'border-success/20',
+    badge: 'bg-success text-white',
+    iconColor: 'text-success',
+  },
+  pra: {
+    box: 'bg-warning-light/70 border border-warning/40',
+    title: 'text-warning-dark',
+    divider: 'border-warning/20',
+    badge: 'bg-warning text-white',
+    iconColor: 'text-warning',
+  },
+  tk1: {
+    box: 'bg-danger-light/80 border border-danger/50',
+    title: 'text-danger-dark',
+    divider: 'border-danger/20',
+    badge: 'bg-danger text-white',
+    iconColor: 'text-danger',
+  },
+  tk2: {
+    box: 'bg-danger-light border border-danger',
+    title: 'text-danger-dark',
+    divider: 'border-danger/25',
+    badge: 'bg-danger-dark text-white',
+    iconColor: 'text-danger-dark',
+  },
+  krisis: {
+    box: 'bg-danger-light border-2 border-danger',
+    title: 'text-danger-dark',
+    divider: 'border-danger/30',
+    badge: 'bg-danger-dark text-white',
+    iconColor: 'text-danger-dark',
+  },
+};
+
+const DEFAULT_CONDITION = {
+  tidur_jam: 7,
+  stres_level: 4,
+  asupan_garam_level: 2,
+  berat_kg: 70,
+  langkah: 5000,
+  gejala: '',
+};
 
 export default function IoTSimulator() {
-  const [selectedPreset, setSelectedPreset] = useState('random');
-  const [selectedPattern, setSelectedPattern] = useState('');
-  const [selectedDays, setSelectedDays] = useState('');
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState(null);
+  const [error, setError] = useState(null);
+  const [patientCtx, setPatientCtx] = useState(null);
+  const [cond, setCond] = useState(DEFAULT_CONDITION);
 
-  const handleGenerate = (preset) => {
-    setSelectedPreset(preset);
-    setLoading(true);
-    
-    setTimeout(() => {
-      const presets = {
-        'random': { systolic: Math.floor(Math.random() * (160 - 110) + 110), diastolic: Math.floor(Math.random() * (100 - 70) + 70) },
-        'terkontrol': { systolic: 128, diastolic: 82 },
-        'waspada': { systolic: 150, diastolic: 95 },
-        'krisis': { systolic: 175, diastolic: 112 }
-      };
-      
-      setResult({
-        type: 'single',
-        preset: preset,
-        ...presets[preset],
-        timestamp: new Date().toLocaleString('id-ID')
-      });
-      setLoading(false);
-    }, 1000);
-  };
-
-  const handleTimeTravel = () => {
-    if (!selectedDays || !selectedPattern) {
-      alert('Pilih durasi dan pola data terlebih dahulu');
-      return;
+  const loadPatientStatus = async () => {
+    try {
+      const res = await api.patientStatus();
+      const ctx = res.data;
+      setPatientCtx(ctx);
+      if (ctx?.latestCondition) {
+        setCond({
+          tidur_jam: ctx.latestCondition.tidur_jam ?? 7,
+          stres_level: ctx.latestCondition.stres_level ?? 4,
+          asupan_garam_level: ctx.latestCondition.asupan_garam_level ?? 2,
+          berat_kg: ctx.latestCondition.berat_kg ?? 70,
+          langkah: ctx.latestCondition.langkah ?? 5000,
+          gejala: ctx.latestCondition.gejala ?? '',
+        });
+      }
+    } catch {
+      // Abaikan jika gagal memuat awal
     }
+  };
+
+  useEffect(() => {
+    loadPatientStatus();
+  }, []);
+
+  const handleSimulateWithIoT = async (e) => {
+    e.preventDefault();
+    setLoading(true);
+    setError(null);
+    setResult(null);
+
+    try {
+      const payload = {
+        tidur_jam: Number(cond.tidur_jam),
+        stres_level: Number(cond.stres_level),
+        asupan_garam_level: Number(cond.asupan_garam_level),
+        berat_kg: Number(cond.berat_kg),
+        langkah: Number(cond.langkah),
+        gejala: cond.gejala.trim() || null,
+      };
+      const res = await api.simulate('kondisi_pasien', payload);
+      setResult({ type: 'simulate', data: res.data });
+      await loadPatientStatus();
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleSeed = async (days, pattern = 'fluktuatif') => {
+    const ok = window.confirm(
+      `Data simulasi lama akan dihapus dan diganti dengan riwayat ${days} hari (${pattern}). Lanjutkan?`
+    );
+    if (!ok) return;
 
     setLoading(true);
-    setTimeout(() => {
-      setResult({
-        type: 'timetravel',
-        days: selectedDays,
-        pattern: selectedPattern,
-        generated: parseInt(selectedDays),
-        timestamp: new Date().toLocaleString('id-ID')
-      });
+    setError(null);
+    setResult(null);
+
+    try {
+      const res = await api.seed(days, pattern);
+      setResult({ type: 'seed', data: res.data });
+      await loadPatientStatus();
+    } catch (err) {
+      setError(err.message);
+    } finally {
       setLoading(false);
-    }, 2000);
+    }
   };
+
+  const user = patientCtx?.user;
+  const adherence = patientCtx?.adherence;
 
   return (
     <div className="min-h-screen bg-background">
       {/* Page Header */}
       <div className="bg-white border-b border-line">
         <div className="max-w-7xl mx-auto px-6 py-8">
-          <div className="flex items-start justify-between">
+          <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
             <div>
               <div className="text-sm font-medium text-primary-600 mb-2 uppercase tracking-wide">
                 SIMULASI PEMANTAUAN
               </div>
               <h1 className="text-4xl font-bold text-gray-900">Simulator IoT</h1>
               <p className="text-gray-600 mt-2">
-                Eksplorasikan skenario dan pola kesehatan tanpa perangkat fisik.
+                Isi data kondisi pasien secara manual lalu simulasikan pembacaan tekanan darah menggunakan IoT.
               </p>
             </div>
-            <div className="text-right">
-              <div className="text-sm text-gray-600">Selasa, 1 Desember 2026</div>
-              <div className="flex items-center gap-2 mt-1">
-                <Link to="#" className="text-sm text-primary-600 hover:text-primary-700 font-medium">
-                  Mode demo
-                </Link>
-                <span className="text-gray-400">•</span>
-                <Link to="#" className="text-sm text-primary-600 hover:text-primary-700 font-medium">
-                  Data contoh
-                </Link>
+            {user && (
+              <div className="flex flex-wrap items-center gap-3 text-sm">
+                <span className="rounded-lg bg-primary-50 px-3 py-1.5 font-medium text-primary-700">
+                  {user.nama} • {user.usia} thn
+                </span>
+                {adherence && (
+                  <Link
+                    to="/obat"
+                    className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 font-medium ${
+                      adherence.patuhObatHariIni
+                        ? 'bg-success-light text-success-dark'
+                        : 'bg-warning-light text-warning-dark'
+                    }`}
+                  >
+                    <Pill className="w-4 h-4" />
+                    {adherence.totalJadwal === 0
+                      ? 'Belum ada jadwal obat'
+                      : `Obat: ${adherence.sudahDiminum}/${adherence.totalJadwal} diminum`}
+                  </Link>
+                )}
               </div>
-            </div>
+            )}
           </div>
         </div>
       </div>
@@ -86,85 +177,126 @@ export default function IoTSimulator() {
         <div className="mb-6 bg-blue-50 border-l-4 border-blue-400 rounded-lg p-4 flex items-start gap-3">
           <AlertCircle className="w-5 h-5 text-blue-600 mt-0.5 flex-shrink-0" />
           <div>
-            <h3 className="font-semibold text-blue-900">Data simulasi, bukan pembacaan medis.</h3>
+            <h3 className="font-semibold text-blue-900">Terhubung dengan kondisi pasien.</h3>
             <p className="text-sm text-blue-800 mt-1">
-              Hasil akan muncul di Dashboard dan digunakan Asisten AI.
+              Data manual yang Anda isi akan diproses bersama profil & kepatuhan obat, lalu muncul di Dashboard dan Asisten AI.
             </p>
           </div>
         </div>
 
         <div className="grid lg:grid-cols-3 gap-8">
-          {/* Left Column - Simulators */}
+          {/* Left Column */}
           <div className="lg:col-span-2 space-y-8">
-            {/* Section 01 - Single Measurement */}
-            <div className="bg-white rounded-2xl border border-line p-8">
-              <div className="flex items-start gap-4 mb-6">
-                <div className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-primary-100 text-primary-600 font-bold flex-shrink-0">
-                  01
+            {/* Section 01 - Manual Condition Input + Single Button */}
+            <form onSubmit={handleSimulateWithIoT} className="bg-white rounded-2xl border border-line p-8">
+              <div className="flex items-start justify-between gap-4 mb-6">
+                <div className="flex items-start gap-4">
+                  <div className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-primary-100 text-primary-600 font-bold flex-shrink-0">
+                    01
+                  </div>
+                  <div>
+                    <h2 className="text-2xl font-bold text-gray-900 mb-1">Input Data Kondisi Pasien</h2>
+                    <p className="text-gray-600">Isi data kondisi tubuh Anda secara manual di bawah ini.</p>
+                  </div>
                 </div>
-                <div>
-                  <h2 className="text-2xl font-bold text-gray-900 mb-2">Buat satu pengukuran</h2>
-                  <p className="text-gray-600">Pilih satu skenario</p>
-                </div>
+                <HeartPulse className="w-6 h-6 text-primary-600 flex-shrink-0" />
               </div>
 
-              {/* Preset Cards */}
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
-                <PresetCard
-                  id="random"
-                  label="Data Acak"
-                  range="110–160"
-                  description="Rentang untuk acak"
-                  color="blue"
-                  icon="🎲"
-                  selected={selectedPreset === 'random'}
-                  onClick={() => setSelectedPreset('random')}
-                />
-                <PresetCard
-                  id="terkontrol"
-                  label="Terkontrol"
-                  range="~128/82"
-                  description="mmHg - preset terkontrol"
-                  color="green"
-                  icon="✓"
-                  selected={selectedPreset === 'terkontrol'}
-                  onClick={() => setSelectedPreset('terkontrol')}
-                />
-                <PresetCard
-                  id="waspada"
-                  label="Waspada"
-                  range="~150/95"
-                  description="mmHg - preset tinggi"
-                  color="yellow"
-                  icon="⚠"
-                  selected={selectedPreset === 'waspada'}
-                  onClick={() => setSelectedPreset('waspada')}
-                />
-                <PresetCard
-                  id="krisis"
-                  label="Krisis"
-                  range="~175/112"
-                  description="mmHg - preset sangat tinggi"
-                  color="red"
-                  icon="🚨"
-                  selected={selectedPreset === 'krisis'}
-                  onClick={() => setSelectedPreset('krisis')}
-                />
+              <div className="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label className="label" htmlFor="iot-tidur">Tidur semalam (jam)</label>
+                  <input
+                    id="iot-tidur"
+                    type="number"
+                    step="0.5"
+                    min="0"
+                    max="24"
+                    required
+                    className="field"
+                    value={cond.tidur_jam}
+                    onChange={(e) => setCond({ ...cond, tidur_jam: e.target.value })}
+                  />
+                </div>
+
+                <div>
+                  <label className="label" htmlFor="iot-stres">Level stres (1–10)</label>
+                  <input
+                    id="iot-stres"
+                    type="number"
+                    min="1"
+                    max="10"
+                    required
+                    className="field"
+                    value={cond.stres_level}
+                    onChange={(e) => setCond({ ...cond, stres_level: e.target.value })}
+                  />
+                </div>
+
+                <div>
+                  <label className="label" htmlFor="iot-garam">Asupan garam (1–5)</label>
+                  <input
+                    id="iot-garam"
+                    type="number"
+                    min="1"
+                    max="5"
+                    required
+                    className="field"
+                    value={cond.asupan_garam_level}
+                    onChange={(e) => setCond({ ...cond, asupan_garam_level: e.target.value })}
+                  />
+                </div>
+
+                <div>
+                  <label className="label" htmlFor="iot-berat">Berat badan (kg)</label>
+                  <input
+                    id="iot-berat"
+                    type="number"
+                    step="0.1"
+                    min="20"
+                    max="300"
+                    required
+                    className="field"
+                    value={cond.berat_kg}
+                    onChange={(e) => setCond({ ...cond, berat_kg: e.target.value })}
+                  />
+                </div>
+
+                <div>
+                  <label className="label" htmlFor="iot-langkah">Langkah hari ini</label>
+                  <input
+                    id="iot-langkah"
+                    type="number"
+                    min="0"
+                    max="100000"
+                    required
+                    className="field"
+                    value={cond.langkah}
+                    onChange={(e) => setCond({ ...cond, langkah: e.target.value })}
+                  />
+                </div>
+
+                <div>
+                  <label className="label" htmlFor="iot-gejala">Gejala yang dirasakan (opsional)</label>
+                  <input
+                    id="iot-gejala"
+                    type="text"
+                    className="field"
+                    placeholder="Contoh: Pusing, tengkuk tegang"
+                    value={cond.gejala}
+                    onChange={(e) => setCond({ ...cond, gejala: e.target.value })}
+                  />
+                </div>
               </div>
 
               <button
-                onClick={() => handleGenerate(selectedPreset)}
+                type="submit"
                 disabled={loading}
-                className="btn-primary w-full flex items-center justify-center gap-2 py-4"
+                className="btn btn-primary w-full mt-6 py-4 flex items-center justify-center gap-2"
               >
-                <Zap className="w-5 h-5" />
-                {loading ? 'Generating...' : 'Generate Pengukuran'}
+                <Activity className="w-5 h-5" />
+                {loading ? 'Menjalankan Simulasi IoT...' : 'Simulasi Menggunakan IoT'}
               </button>
-
-              <p className="text-xs text-gray-500 mt-3">
-                Nama skenario bukan diagnosis. Kategori hasil menghilang nilai tekanan darah.
-              </p>
-            </div>
+            </form>
 
             {/* Section 02 - Time Travel Seeder */}
             <div className="bg-white rounded-2xl border border-line p-8">
@@ -173,12 +305,11 @@ export default function IoTSimulator() {
                   02
                 </div>
                 <div>
-                  <h2 className="text-2xl font-bold text-gray-900 mb-2">Time-travel seeder</h2>
+                  <h2 className="text-2xl font-bold text-gray-900 mb-1">Time-travel seeder</h2>
                   <p className="text-gray-600">Buat riwayat 2 pengukuran per hari untuk analisis tren.</p>
                 </div>
               </div>
 
-              {/* Warning Banner */}
               <div className="mb-6 p-4 bg-yellow-50 border border-yellow-200 rounded-lg flex items-start gap-2">
                 <AlertCircle className="w-4 h-4 text-yellow-600 mt-0.5 flex-shrink-0" />
                 <p className="text-sm text-yellow-800">
@@ -186,156 +317,181 @@ export default function IoTSimulator() {
                 </p>
               </div>
 
-              {/* Pattern Selection Table */}
-              <div className="mb-6">
-                <h3 className="font-semibold text-gray-900 mb-4">POLA DATA</h3>
-                <div className="grid grid-cols-4 gap-3 mb-6">
-                  <div className="text-center text-sm font-medium text-gray-600">7 HARI</div>
-                  <div className="text-center text-sm font-medium text-gray-600">14 HARI</div>
-                  <div className="text-center text-sm font-medium text-gray-600">30 HARI</div>
-                  <div></div>
-                </div>
-
-                {/* Pattern Rows */}
+              <div className="space-y-4">
+                <h3 className="font-semibold text-gray-900">POLA DATA</h3>
                 {[
                   { id: 'fluktuatif', label: 'Fluktuatif', desc: 'Naik-turun realistis', icon: <Activity className="w-4 h-4" /> },
                   { id: 'naik', label: 'Naik', desc: 'Kondisi memburuk', icon: <TrendingUp className="w-4 h-4" /> },
-                  { id: 'turun', label: 'Turun', desc: 'Kondisi membaik', icon: <TrendingDown className="w-4 h-4" /> }
-                ].map(pattern => (
-                  <div key={pattern.id} className="grid grid-cols-4 gap-3 mb-3">
-                    {['7', '14', '30'].map(days => (
-                      <button
-                        key={`${pattern.id}-${days}`}
-                        onClick={() => {
-                          setSelectedPattern(pattern.id);
-                          setSelectedDays(days);
-                        }}
-                        className={`p-3 rounded-lg border-2 text-center transition-all ${
-                          selectedPattern === pattern.id && selectedDays === days
-                            ? 'border-primary-600 bg-primary-50'
-                            : 'border-gray-200 hover:border-primary-300'
-                        }`}
-                      >
-                        <div className="font-semibold text-sm text-gray-900">{days} data</div>
-                      </button>
-                    ))}
+                  { id: 'turun', label: 'Turun', desc: 'Kondisi membaik', icon: <TrendingDown className="w-4 h-4" /> },
+                ].map((pattern) => (
+                  <div key={pattern.id} className="space-y-2">
                     <div className="flex items-center gap-2 text-sm text-gray-700">
                       {pattern.icon}
-                      <div>
-                        <div className="font-medium">{pattern.label}</div>
-                        <div className="text-xs text-gray-500">{pattern.desc}</div>
-                      </div>
+                      <span className="font-medium">{pattern.label}</span>
+                      <span className="text-xs text-gray-500">• {pattern.desc}</span>
+                    </div>
+                    <div className="grid grid-cols-3 gap-2">
+                      {[7, 14, 30].map((days) => (
+                        <button
+                          key={`${pattern.id}-${days}`}
+                          type="button"
+                          onClick={() => handleSeed(days, pattern.id)}
+                          disabled={loading}
+                          className="p-3 rounded-lg border border-gray-200 hover:border-primary-600 hover:bg-primary-50 text-center font-semibold text-sm text-gray-900 transition-all disabled:opacity-50"
+                        >
+                          {days} hari
+                        </button>
+                      ))}
                     </div>
                   </div>
                 ))}
               </div>
-
-              <p className="text-sm text-gray-600 mb-4">
-                Pilih durasi dan pola yang diinginkan untuk membuat riwayat.
-              </p>
-
-              <button
-                onClick={handleTimeTravel}
-                disabled={loading || !selectedDays || !selectedPattern}
-                className="btn-primary w-full flex items-center justify-center gap-2 py-4"
-              >
-                <Activity className="w-5 h-5" />
-                {loading ? 'Generating...' : 'Generate Pengukuran'}
-              </button>
             </div>
           </div>
 
           {/* Right Sidebar */}
           <div className="space-y-6">
-            {/* Result Display */}
-            {result?.type === 'single' ? (
+            {loading && (
+              <div className="bg-white rounded-2xl border border-line p-6">
+                <div className="flex items-center gap-3 text-primary-600">
+                  <div className="w-5 h-5 border-2 border-primary-200 border-t-primary-600 rounded-full animate-spin" />
+                  <span className="font-medium">Menghitung simulasi...</span>
+                </div>
+              </div>
+            )}
+
+            {error && (
+              <div className="bg-danger-light border border-danger rounded-2xl p-6">
+                <div className="font-semibold text-danger-dark mb-1">Error</div>
+                <div className="text-sm text-danger-dark">{error}</div>
+              </div>
+            )}
+
+            {result && result.type === 'simulate' && (() => {
+              const cat = result.data.reading ? getCategory(result.data.reading) : null;
+              const isAlert = Boolean(result.data.alert);
+              const themeKey = result.data.alert?.level === 'krisis_hipertensi'
+                ? 'krisis'
+                : result.data.alert?.level === 'waspada' && (!cat || cat.key === 'normal' || cat.key === 'pra')
+                ? 'tk1'
+                : (cat?.key || 'normal');
+              const theme = RESULT_THEME[themeKey] || RESULT_THEME.normal;
+
+              return (
+                <div className="bg-white rounded-2xl border border-line p-6">
+                  <div className="flex items-center gap-2 mb-4">
+                    {isAlert || themeKey === 'pra' ? (
+                      <AlertTriangle className={`w-5 h-5 ${theme.iconColor}`} />
+                    ) : (
+                      <CheckCircle2 className={`w-5 h-5 ${theme.iconColor}`} />
+                    )}
+                    <h3 className="font-bold text-gray-900">SIMULASI BERHASIL</h3>
+                  </div>
+
+                  <div className={`${theme.box} rounded-xl p-5 mb-4`}>
+                    <div className="text-center mb-4">
+                      <div className={`text-xs font-medium ${theme.title} mb-1`}>Tekanan Darah Simulasi IoT</div>
+                      <div className="text-4xl font-bold text-gray-900">
+                        {result.data.reading?.sistolik}/{result.data.reading?.diastolik}
+                        <span className="text-base font-normal text-gray-600 ml-1">mmHg</span>
+                      </div>
+                      <div className={`mt-2 inline-block rounded-full px-3 py-1 text-xs font-semibold ${theme.badge}`}>
+                        {cat?.label || result.data.reading?.kategori}
+                      </div>
+                    </div>
+
+                    <div className={`space-y-1.5 text-sm border-t ${theme.divider} pt-3`}>
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Nadi:</span>
+                        <span className="font-semibold text-gray-900">{result.data.reading?.nadi} bpm</span>
+                      </div>
+                      {result.data.patientFactors && (
+                        <>
+                          <div className="flex justify-between">
+                            <span className="text-gray-600">Kepatuhan obat:</span>
+                            <span className="font-semibold text-gray-900">
+                              {result.data.patientFactors.patuhObat ? 'Patuh' : 'Belum / Terlewat'}
+                            </span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-gray-600">Tidur / Stres / Garam:</span>
+                            <span className="font-semibold text-gray-900">
+                              {result.data.patientFactors.jamTidur}j / {result.data.patientFactors.stres} / {result.data.patientFactors.asupanGaram}
+                            </span>
+                          </div>
+                        </>
+                      )}
+                    </div>
+                  </div>
+
+                  {result.data.alert && (
+                    <div className="mb-4 rounded-lg bg-danger-light border border-danger p-3 text-xs text-danger-dark">
+                      <p className="font-bold">⚠️ Alert: {result.data.alert.level}</p>
+                      <p className="mt-1">{result.data.alert.pesan}</p>
+                    </div>
+                  )}
+
+                  <Link to="/dashboard" className="btn btn-primary w-full flex items-center justify-center gap-2">
+                    Lihat Dashboard
+                    <ArrowRight className="w-4 h-4" />
+                  </Link>
+
+                  <details className="mt-3">
+                    <summary className="text-xs text-primary-600 cursor-pointer hover:underline">Lihat respons JSON</summary>
+                    <pre className="mt-2 text-xs bg-gray-50 p-3 rounded overflow-x-auto">
+                      {JSON.stringify(result.data, null, 2)}
+                    </pre>
+                  </details>
+                </div>
+              );
+            })()}
+
+            {result && result.type === 'seed' && (
               <div className="bg-white rounded-2xl border border-line p-6">
                 <div className="flex items-center gap-2 mb-4">
                   <CheckCircle2 className="w-5 h-5 text-green-600" />
-                  <h3 className="font-bold text-gray-900">SIMULASI BERHASIL</h3>
+                  <h3 className="font-bold text-gray-900">SEEDER BERHASIL</h3>
                 </div>
-                
-                <div className="mb-6">
-                  <h4 className="text-sm font-medium text-gray-600 mb-3">Riwayat siap dianalisis.</h4>
-                  
-                  <div className="bg-gradient-to-br from-green-50 to-blue-50 rounded-xl p-6 mb-4">
-                    <div className="text-center mb-4">
-                      <div className="flex items-baseline justify-center gap-2 mb-2">
-                        <span className="text-5xl font-bold text-gray-900">{result.systolic}</span>
-                        <span className="text-3xl text-gray-400">/</span>
-                        <span className="text-5xl font-bold text-gray-900">{result.diastolic}</span>
-                      </div>
-                      <p className="text-sm text-gray-600">Pengukuran berhasil dibuat</p>
+
+                <div className="bg-success-light/60 rounded-xl p-6 mb-4">
+                  <div className="text-center mb-4">
+                    <div className="text-5xl font-bold text-gray-900 mb-1">
+                      {result.data.dibuat?.readings ?? 0}
                     </div>
+                    <p className="text-sm text-gray-600">Pengukuran berhasil dibuat</p>
                   </div>
 
                   <div className="space-y-2 text-sm">
                     <div className="flex justify-between">
                       <span className="text-gray-600">Total alert:</span>
-                      <span className="font-semibold">6 alert</span>
+                      <span className="font-semibold text-gray-900">{result.data.dibuat?.alerts ?? 0} alert</span>
                     </div>
                     <div className="flex justify-between">
                       <span className="text-gray-600">Rincian alert:</span>
-                      <span className="font-semibold">5 waspada - 1 krisis</span>
+                      <span className="font-semibold text-gray-900">
+                        {result.data.dibuat
+                          ? `${result.data.dibuat.waspada ?? 0} waspada • ${result.data.dibuat.krisis ?? 0} krisis`
+                          : '-'}
+                      </span>
                     </div>
                     <div className="flex justify-between">
                       <span className="text-gray-600">Rata-rata sistolik:</span>
-                      <span className="font-semibold">132 mmHg</span>
+                      <span className="font-semibold text-gray-900">{result.data.rataRataSistolik ?? '-'} mmHg</span>
                     </div>
                   </div>
                 </div>
 
-                <Link
-                  to="/dashboard"
-                  className="btn-primary w-full flex items-center justify-center gap-2"
-                >
-                  Lihat Dashboard
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
-
-                <p className="text-xs text-gray-500 mt-3 text-center">Lihat respons JSON</p>
-              </div>
-            ) : result?.type === 'timetravel' ? (
-              <div className="bg-white rounded-2xl border border-line p-6">
-                <div className="flex items-center gap-2 mb-4">
-                  <CheckCircle2 className="w-5 h-5 text-green-600" />
-                  <h3 className="font-bold text-gray-900">SIMULASI BERHASIL</h3>
-                </div>
-                
-                <div className="bg-gradient-to-br from-green-50 to-blue-50 rounded-xl p-6 mb-4">
-                  <div className="text-center">
-                    <div className="text-6xl font-bold text-gray-900 mb-2">{result.generated}</div>
-                    <p className="text-sm text-gray-600">Pengukuran berhasil dibuat</p>
-                  </div>
-                </div>
-
-                <div className="space-y-2 text-sm mb-4">
-                  <div className="flex justify-between">
-                    <span className="text-gray-600">Pola:</span>
-                    <span className="font-semibold capitalize">{result.pattern}</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span className="text-gray-600">Periode analisis:</span>
-                    <span className="font-semibold">{result.days} hari dimulakan</span>
-                  </div>
-                </div>
-
-                <Link
-                  to="/dashboard"
-                  className="btn-primary w-full flex items-center justify-center gap-2"
-                >
+                <Link to="/dashboard" className="btn btn-primary w-full flex items-center justify-center gap-2">
                   Lihat Dashboard
                   <ArrowRight className="w-4 h-4" />
                 </Link>
               </div>
-            ) : null}
+            )}
 
             {/* Insight Card */}
             <div className="bg-gradient-to-br from-slate-800 to-slate-900 rounded-2xl p-6 text-white">
               <h3 className="font-bold mb-3">Satu data, banyak insight.</h3>
-              <p className="text-sm opacity-90 mb-4">
-                Setelah simulasi selesai:
-              </p>
+              <p className="text-sm opacity-90 mb-4">Setelah simulasi selesai:</p>
               <div className="space-y-3 text-sm">
                 <div className="flex items-start gap-3">
                   <span className="inline-flex items-center justify-center w-6 h-6 rounded-full bg-white/10 text-white font-semibold flex-shrink-0">
@@ -361,30 +517,5 @@ export default function IoTSimulator() {
         </div>
       </div>
     </div>
-  );
-}
-
-function PresetCard({ id, label, range, description, color, icon, selected, onClick }) {
-  const colorClasses = {
-    blue: 'border-blue-300 bg-blue-50 hover:bg-blue-100',
-    green: 'border-green-300 bg-green-50 hover:bg-green-100',
-    yellow: 'border-yellow-300 bg-yellow-50 hover:bg-yellow-100',
-    red: 'border-red-300 bg-red-50 hover:bg-red-100'
-  };
-
-  return (
-    <button
-      onClick={onClick}
-      className={`p-4 rounded-xl border-2 transition-all text-center ${
-        selected 
-          ? 'border-primary-600 bg-primary-50' 
-          : `${colorClasses[color]} border-transparent`
-      }`}
-    >
-      <div className="text-3xl mb-2">{icon}</div>
-      <div className="font-semibold text-gray-900 text-sm mb-1">{label}</div>
-      <div className="font-bold text-gray-900">{range}</div>
-      <div className="text-xs text-gray-600 mt-1">{description}</div>
-    </button>
   );
 }

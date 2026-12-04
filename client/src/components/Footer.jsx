@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Activity, Heart, Github, Mail } from 'lucide-react';
+import { Activity, Mail, Users } from 'lucide-react';
 
 export default function Footer() {
   return (
@@ -82,7 +82,7 @@ export default function Footer() {
                 <span>support@healthspharma.com</span>
               </li>
               <li className="flex items-center gap-2 text-sm text-gray-600">
-                <Github className="w-4 h-4" />
+                <Users className="w-4 h-4" />
                 <span>Kelompok 9</span>
               </li>
             </ul>

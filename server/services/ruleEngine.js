@@ -1,19 +1,24 @@
 function kategoriTensi(sistolik, diastolik) {
-  if (sistolik >= 180 || diastolik >= 120) return 'Krisis Hipertensi';
-  if (sistolik >= 140 || diastolik >= 90)  return 'Hipertensi Tk. 2';
-  if (sistolik >= 130 || diastolik >= 80)  return 'Hipertensi Tk. 1';
-  if (sistolik >= 120)                     return 'Pra-hipertensi';
+  const sys = Number(sistolik);
+  const dia = Number(diastolik);
+  if (sys >= 180 || dia >= 120) return 'Krisis Hipertensi';
+  if (sys >= 160 || dia >= 100) return 'Hipertensi Tk. 2';
+  if (sys >= 140 || dia >= 90)  return 'Hipertensi Tk. 1';
+  if (sys >= 120 || dia >= 80)  return 'Pra-hipertensi';
   return 'Normal';
 }
 
 function perluAlert(sistolik, diastolik) {
-  return sistolik >= 180 || diastolik >= 120;
+  const sys = Number(sistolik);
+  const dia = Number(diastolik);
+  return sys >= 180 || dia >= 120;
 }
 
-
 function tingkatAlert(sistolik, diastolik) {
-  if (sistolik >= 180 || diastolik >= 120) return 'krisis_hipertensi';
-  if (sistolik >= 140 || diastolik >= 90) return 'waspada';
+  const sys = Number(sistolik);
+  const dia = Number(diastolik);
+  if (sys >= 180 || dia >= 120) return 'krisis_hipertensi';
+  if (sys >= 140 || dia >= 90) return 'waspada';
   return null; // Normal / Pra-hipertensi: tidak membuat record Alert
 }
 
