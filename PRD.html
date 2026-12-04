@@ -1,0 +1,1328 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PRD - Hipertensi AI Monitor</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 2cm;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background: white;
+        }
+        
+        h1 {
+            color: #0D8E7F;
+            border-bottom: 3px solid #0D8E7F;
+            padding-bottom: 10px;
+            font-size: 2.5em;
+            margin-top: 0;
+        }
+        
+        h2 {
+            color: #0D8E7F;
+            margin-top: 30px;
+            font-size: 1.8em;
+            border-left: 4px solid #0D8E7F;
+            padding-left: 15px;
+        }
+        
+        h3 {
+            color: #0F2A2D;
+            margin-top: 20px;
+            font-size: 1.3em;
+        }
+        
+        h4 {
+            color: #555;
+            margin-top: 15px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border: 1px solid #ddd;
+        }
+        
+        th {
+            background-color: #0D8E7F;
+            color: white;
+            font-weight: bold;
+        }
+        
+        tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+        
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: bold;
+        }
+        
+        .badge-success {
+            background-color: #16A34A;
+            color: white;
+        }
+        
+        .badge-warning {
+            background-color: #F59E0B;
+            color: white;
+        }
+        
+        .badge-danger {
+            background-color: #DC2626;
+            color: white;
+        }
+        
+        .badge-info {
+            background-color: #0D8E7F;
+            color: white;
+        }
+        
+        code {
+            background-color: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+        }
+        
+        pre {
+            background-color: #f4f4f4;
+            padding: 15px;
+            border-radius: 8px;
+            overflow-x: auto;
+            border-left: 4px solid #0D8E7F;
+        }
+        
+        ul, ol {
+            margin: 10px 0;
+            padding-left: 30px;
+        }
+        
+        li {
+            margin: 8px 0;
+        }
+        
+        .section {
+            margin: 30px 0;
+            padding: 20px;
+            background: #f8fafb;
+            border-radius: 8px;
+        }
+        
+        .highlight {
+            background-color: #FEF3C7;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid #F59E0B;
+        }
+        
+        .info-box {
+            background-color: #E0F2F1;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid #0D8E7F;
+        }
+        
+        hr {
+            border: none;
+            border-top: 2px solid #e0e0e0;
+            margin: 30px 0;
+        }
+        
+        .page-break {
+            page-break-after: always;
+        }
+        
+        @media print {
+            body {
+                padding: 0;
+            }
+            
+            .no-print {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<h1>📋 Product Requirements Document (PRD)</h1>
+<h1>Sistem Pemantauan Hipertensi Berbasis AI</h1>
+
+<hr>
+
+<h2>📖 Document Information</h2>
+
+<table>
+    <tr>
+        <th>Field</th>
+        <th>Value</th>
+    </tr>
+    <tr>
+        <td><strong>Product Name</strong></td>
+        <td>HealthsPharma - Hipertensi AI Monitor</td>
+    </tr>
+    <tr>
+        <td><strong>Version</strong></td>
+        <td>1.0.0</td>
+    </tr>
+    <tr>
+        <td><strong>Date</strong></td>
+        <td>November 2026</td>
+    </tr>
+    <tr>
+        <td><strong>Team</strong></td>
+        <td>Kelompok 9</td>
+    </tr>
+    <tr>
+        <td><strong>Document Owner</strong></td>
+        <td>Aqmar (Frontend Lead)</td>
+    </tr>
+    <tr>
+        <td><strong>Status</strong></td>
+        <td><span class="badge badge-success">✅ Development Complete</span></td>
+    </tr>
+</table>
+
+<hr>
+<div class="page-break"></div>
+
+<h2>🎯 Executive Summary</h2>
+
+<div class="info-box">
+    <p><strong>HealthsPharma Hipertensi AI Monitor</strong> adalah aplikasi web untuk membantu penderita hipertensi memantau tekanan darah harian, mengatur kepatuhan minum obat, serta mendapatkan insight kesehatan personal dari AI berdasarkan riwayat data mereka.</p>
+</div>
+
+<h3>Teknologi:</h3>
+<ul>
+    <li><strong>Frontend:</strong> React + Vite + Tailwind CSS</li>
+    <li><strong>Backend:</strong> Node.js + Express.js</li>
+    <li><strong>Database:</strong> PostgreSQL (via Supabase)</li>
+    <li><strong>AI:</strong> Google Gemini API / Groq</li>
+    <li><strong>Deployment:</strong> TBD</li>
+</ul>
+
+<hr>
+
+<h2>👥 Target Users</h2>
+
+<h3>Primary User: Pasien Hipertensi</h3>
+<ul>
+    <li><strong>Age:</strong> 40-70 tahun</li>
+    <li><strong>Tech Literacy:</strong> Medium (bisa pakai smartphone & web browser)</li>
+    <li><strong>Pain Points:</strong>
+        <ul>
+            <li>Lupa minum obat tepat waktu</li>
+            <li>Tidak tahu apakah tekanan darah mereka terkontrol</li>
+            <li>Bingung memahami data kesehatan</li>
+            <li>Sulit tracking kebiasaan yang mempengaruhi BP</li>
+        </ul>
+    </li>
+</ul>
+
+<h3>Secondary User: Caregiver/Keluarga</h3>
+<ul>
+    <li>Ingin monitor kondisi anggota keluarga</li>
+    <li>Perlu data untuk dibawa ke dokter</li>
+</ul>
+
+<hr>
+<div class="page-break"></div>
+
+<h2>🎯 Product Goals</h2>
+
+<h3>Primary Goals:</h3>
+<ol>
+    <li>✅ Memudahkan pasien monitor tekanan darah secara rutin</li>
+    <li>✅ Meningkatkan kepatuhan minum obat (adherence rate)</li>
+    <li>✅ Memberikan insight personal berbasis AI</li>
+    <li>✅ Deteksi dini kondisi berbahaya (krisis hipertensi)</li>
+</ol>
+
+<h3>Success Metrics:</h3>
+<ul>
+    <li>Adherence rate &gt; 80%</li>
+    <li>User retention &gt; 70% setelah 30 hari</li>
+    <li>Time to log medication &lt; 10 seconds</li>
+    <li>Dashboard load time &lt; 2 seconds</li>
+</ul>
+
+<hr>
+
+<h2>🏗️ System Architecture</h2>
+
+<h3>High-Level Architecture:</h3>
+<pre>
+┌─────────────────┐
+│   React SPA     │  Frontend (Client)
+│  Vite + Tailwind│
+└────────┬────────┘
+         │ HTTPS/REST API
+         ▼
+┌─────────────────┐
+│  Express.js     │  Backend Server
+│  Node.js        │
+└────────┬────────┘
+         │
+    ┌────┴────┐
+    ▼         ▼
+┌────────┐ ┌──────────┐
+│Supabase│ │ Gemini   │  External Services
+│PostgreS│ │ AI API   │
+└────────┘ └──────────┘
+</pre>
+
+<h3>Tech Stack:</h3>
+
+<div class="section">
+    <h4>Frontend:</h4>
+    <ul>
+        <li>React 18.3+</li>
+        <li>React Router 6.26+</li>
+        <li>Tailwind CSS 3.4+</li>
+        <li>Recharts 2.12+ (data visualization)</li>
+        <li>Lucide React (icons)</li>
+    </ul>
+
+    <h4>Backend:</h4>
+    <ul>
+        <li>Express.js</li>
+        <li>Prisma ORM</li>
+        <li>PostgreSQL</li>
+        <li>Google Gemini AI / Groq</li>
+    </ul>
+</div>
+
+<hr>
+<div class="page-break"></div>
+
+<h2>📱 Features Overview</h2>
+
+<h3>1. Landing Page (Home)</h3>
+<ul>
+    <li>Hero section dengan value proposition</li>
+    <li>Service cards (4 layanan utama)</li>
+    <li>Features showcase (6 fitur)</li>
+    <li>Call-to-action untuk mulai monitoring</li>
+</ul>
+
+<h3>2. Dashboard</h3>
+<ul>
+    <li>Latest BP reading dengan visual</li>
+    <li>Status kategori BP (color-coded)</li>
+    <li>Alert banner untuk kondisi berbahaya</li>
+    <li>Adherence progress (mingguan, bulanan, total)</li>
+    <li>Quick stats (total readings, hari monitoring)</li>
+    <li>Multi-parameter chart (BP, tidur, stres, obat)</li>
+</ul>
+
+<h3>3. Medications Management</h3>
+<ul>
+    <li>Jadwal minum obat hari ini</li>
+    <li>Form tambah jadwal obat baru</li>
+    <li>Daftar obat yang dikonsumsi</li>
+    <li>Form laporan efek samping</li>
+    <li>Riwayat efek samping</li>
+</ul>
+
+<h3>4. IoT Simulator</h3>
+<ul>
+    <li>Generate data acak (1 reading)</li>
+    <li>Skenario preset (terkontrol, waspada, krisis)</li>
+    <li>Time-travel seeder (7/14/30 hari)</li>
+    <li>3 pola data (fluktuatif, naik, turun)</li>
+</ul>
+
+<h3>5. AI Assistant</h3>
+<ul>
+    <li>Chatbot untuk konsultasi kesehatan</li>
+    <li>Rekomendasi personal berbasis riwayat</li>
+    <li>Fase kematangan data (&lt; 7 hari, 14-28 hari, &gt; 30 hari)</li>
+</ul>
+
+<hr>
+<div class="page-break"></div>
+
+<h2>📋 Detailed Feature Specifications</h2>
+
+<h3>Feature 1: Landing Page</h3>
+
+<h4>1.1 Hero Section</h4>
+<p><strong>Purpose:</strong> Menarik perhatian user & explain value proposition</p>
+
+<div class="section">
+    <p><strong>Components:</strong></p>
+    <ul>
+        <li>Headline: "Healthcare, Delivered To Your Doorstep"</li>
+        <li>Subheadline: Deskripsi singkat aplikasi</li>
+        <li>CTA Buttons:
+            <ul>
+                <li>Primary: "Mulai Monitoring" → redirect ke <code>/dashboard</code></li>
+                <li>Secondary: "Kelola Obat" → redirect ke <code>/obat</code></li>
+            </ul>
+        </li>
+        <li>Trust Badges:
+            <ul>
+                <li>100% Data Aman</li>
+                <li>Monitoring Real-time</li>
+                <li>Reminder Otomatis</li>
+            </ul>
+        </li>
+        <li>Hero Visual: Ilustrasi/gambar healthcare</li>
+    </ul>
+</div>
+
+<h4>User Flow:</h4>
+<ol>
+    <li>User membuka aplikasi</li>
+    <li>Melihat hero section</li>
+    <li>Click CTA button</li>
+    <li>Masuk ke dashboard/medications</li>
+</ol>
+
+<h4>1.2 Services Section</h4>
+<p><strong>Purpose:</strong> Showcase 4 layanan utama</p>
+
+<table>
+    <tr>
+        <th>Service</th>
+        <th>Icon</th>
+        <th>Description</th>
+        <th>Link</th>
+    </tr>
+    <tr>
+        <td><strong>Monitor Tekanan Darah</strong></td>
+        <td>Activity</td>
+        <td>Pantau BP real-time dengan visualisasi</td>
+        <td><code>/dashboard</code></td>
+    </tr>
+    <tr>
+        <td><strong>Kelola Obat</strong></td>
+        <td>Pill</td>
+        <td>Jadwal minum obat & reminder otomatis</td>
+        <td><code>/obat</code></td>
+    </tr>
+    <tr>
+        <td><strong>Simulator IoT</strong></td>
+        <td>Smartphone</td>
+        <td>Integrasi dengan perangkat IoT</td>
+        <td><code>/simulator</code></td>
+    </tr>
+    <tr>
+        <td><strong>Asisten AI</strong></td>
+        <td>Heart</td>
+        <td>Rekomendasi cerdas & konsultasi</td>
+        <td><code>/asisten</code></td>
+    </tr>
+</table>
+
+<h4>1.3 Features Section</h4>
+<p><strong>Purpose:</strong> Highlight 6 fitur unggulan</p>
+
+<div class="section">
+    <ol>
+        <li><strong>Data Terenkripsi</strong> - Keamanan data prioritas</li>
+        <li><strong>Notifikasi Pintar</strong> - Reminder obat & alert BP tinggi</li>
+        <li><strong>Analisis Trend</strong> - Grafik interaktif pola BP</li>
+        <li><strong>Laporan Kesehatan</strong> - Riwayat lengkap untuk dokter</li>
+        <li><strong>Real-time Monitoring</strong> - Pantau kondisi setiap saat</li>
+        <li><strong>Mobile Friendly</strong> - Akses dari HP/tablet/komputer</li>
+    </ol>
+    <p><strong>Layout:</strong> 3 columns × 2 rows (desktop), 1 column (mobile)</p>
+</div>
+
+<hr>
+<div class="page-break"></div>
+
+<h3>Feature 2: Dashboard</h3>
+
+<h4>2.1 Latest Blood Pressure Reading</h4>
+<p><strong>Purpose:</strong> Tampilkan pembacaan BP terbaru</p>
+
+<div class="section">
+    <p><strong>Data Displayed:</strong></p>
+    <ul>
+        <li>Sistolik / Diastolik (mmHg) - font besar, prominent</li>
+        <li>Nadi (bpm)</li>
+        <li>Waktu pengukuran</li>
+        <li>Kategori BP (badge color-coded):
+            <ul>
+                <li><span class="badge badge-success">Normal</span></li>
+                <li><span class="badge badge-warning">Prehipertensi</span></li>
+                <li><span class="badge badge-warning">Hipertensi Tk. 1</span></li>
+                <li><span class="badge badge-danger">Hipertensi Tk. 2</span></li>
+                <li><span class="badge badge-danger">Krisis</span></li>
+            </ul>
+        </li>
+    </ul>
+    <p><strong>Data Source:</strong> <code>GET /api/readings/latest?user_id=1</code></p>
+    <p><strong>Empty State:</strong> "Belum ada pengukuran. Generate data lewat Simulator IoT."</p>
+</div>
+
+<h4>2.2 Alert Banner</h4>
+<p><strong>Purpose:</strong> Tampilkan peringatan kondisi berbahaya</p>
+
+<div class="highlight">
+    <p><strong>Alert Types:</strong></p>
+    <ul>
+        <li><strong>Waspada</strong> (Warning): BP di atas normal (140/90)
+            <ul>
+                <li>Color: Yellow/Orange</li>
+                <li>Icon: Alert Triangle</li>
+            </ul>
+        </li>
+        <li><strong>Krisis Hipertensi</strong> (Danger): BP sangat tinggi (180/120)
+            <ul>
+                <li>Color: Red</li>
+                <li>Icon: Alert Circle</li>
+                <li>Message: "BAHAYA! Segera konsultasi dokter!"</li>
+            </ul>
+        </li>
+    </ul>
+    <p><strong>Data Source:</strong> <code>GET /api/alerts?user_id=1</code></p>
+</div>
+
+<h4>2.3 Adherence Progress</h4>
+<p><strong>Purpose:</strong> Tampilkan kepatuhan minum obat</p>
+
+<div class="section">
+    <p><strong>Metrics:</strong></p>
+    <ul>
+        <li>Minggu ini (%)</li>
+        <li>Bulan ini (%)</li>
+        <li>Keseluruhan (%)</li>
+    </ul>
+    
+    <p><strong>Visual:</strong> Progress bar dengan color coding:</p>
+    <ul>
+        <li><span class="badge badge-success">Green: ≥ 80%</span></li>
+        <li><span class="badge badge-warning">Yellow: 60-79%</span></li>
+        <li><span class="badge badge-danger">Red: &lt; 60%</span></li>
+    </ul>
+    
+    <p><strong>Data Source:</strong> <code>GET /api/meds/adherence?user_id=1</code></p>
+</div>
+
+<h4>2.4 Quick Stats Cards</h4>
+<p><strong>Purpose:</strong> Statistik cepat monitoring</p>
+
+<table>
+    <tr>
+        <th>Stat</th>
+        <th>Icon</th>
+        <th>Value</th>
+        <th>Color</th>
+    </tr>
+    <tr>
+        <td><strong>Total Pengukuran</strong></td>
+        <td>HeartPulse</td>
+        <td>Count of readings</td>
+        <td>Red</td>
+    </tr>
+    <tr>
+        <td><strong>Hari Monitoring</strong></td>
+        <td>Clock</td>
+        <td>"30" (atau dynamic)</td>
+        <td>Teal</td>
+    </tr>
+    <tr>
+        <td><strong>Dosis Tercatat</strong></td>
+        <td>CheckCircle</td>
+        <td>Count of med logs</td>
+        <td>Green</td>
+    </tr>
+    <tr>
+        <td><strong>Rata-rata BP</strong></td>
+        <td>TrendingUp</td>
+        <td>"132/85" mmHg</td>
+        <td>Orange</td>
+    </tr>
+</table>
+
+<p><strong>Layout:</strong> Grid 4 columns (desktop), 2 columns (tablet), 1 column (mobile)</p>
+
+<hr>
+<div class="page-break"></div>
+
+<h4>2.5 Multi-Parameter Chart</h4>
+<p><strong>Purpose:</strong> Visualisasi korelasi data kesehatan</p>
+
+<div class="info-box">
+    <p><strong>Chart Type:</strong> Line chart (Recharts)</p>
+    
+    <p><strong>Parameters:</strong></p>
+    <ul>
+        <li><strong>Sistolik</strong> (line, red)</li>
+        <li><strong>Diastolik</strong> (line, blue)</li>
+        <li><strong>Nadi</strong> (line, green)</li>
+        <li><strong>Jam Tidur</strong> (bar, purple) - optional overlay</li>
+        <li><strong>Tingkat Stres</strong> (area, yellow) - optional overlay</li>
+        <li><strong>Kepatuhan Obat</strong> (markers, teal) - show med logs</li>
+    </ul>
+    
+    <p><strong>Axes:</strong></p>
+    <ul>
+        <li><strong>X-Axis:</strong> Waktu (tanggal)</li>
+        <li><strong>Y-Axis:</strong> 
+            <ul>
+                <li>Left: BP (mmHg)</li>
+                <li>Right: Nadi (bpm)</li>
+            </ul>
+        </li>
+    </ul>
+    
+    <p><strong>Interactions:</strong></p>
+    <ul>
+        <li>Hover tooltip: Show all values at that time</li>
+        <li>Toggle legend: Show/hide parameters</li>
+        <li>Zoom/pan: Optional</li>
+    </ul>
+    
+    <p><strong>Data Sources:</strong></p>
+    <ul>
+        <li><code>GET /api/readings?user_id=1&days=30</code></li>
+        <li><code>GET /api/conditions?user_id=1&days=30</code></li>
+        <li><code>GET /api/meds/logs?user_id=1&days=30</code></li>
+    </ul>
+    
+    <p><strong>Time Range:</strong> Default 30 hari, bisa filter 7/14/30 hari</p>
+</div>
+
+<hr>
+<div class="page-break"></div>
+
+<h3>Feature 3: Medications Management</h3>
+
+<h4>3.1 Today's Schedule</h4>
+<p><strong>Purpose:</strong> Tampilkan jadwal minum obat hari ini</p>
+
+<div class="section">
+    <p><strong>Data Displayed per Item:</strong></p>
+    <ul>
+        <li>Jam minum (HH:mm)</li>
+        <li>Nama obat</li>
+        <li>Dosis</li>
+        <li>Status badge:
+            <ul>
+                <li><strong>Belum Minum:</strong> No badge, show "Tandai Sudah Minum" button</li>
+                <li><strong>Tepat Waktu:</strong> <span class="badge badge-success">Green badge + CheckCircle icon</span></li>
+                <li><strong>Terlambat:</strong> <span class="badge badge-warning">Yellow badge + Clock icon</span></li>
+                <li><strong>Terlewat:</strong> <span class="badge badge-danger">Red badge + X icon</span></li>
+            </ul>
+        </li>
+    </ul>
+    
+    <p><strong>Actions:</strong></p>
+    <ul>
+        <li>Button "Tandai Sudah Minum":
+            <ul>
+                <li>API: <code>POST /api/meds/log</code></li>
+                <li>Body: <code>{ schedule_id, waktu_aktual }</code></li>
+                <li>Effect: Update status badge, reload data</li>
+            </ul>
+        </li>
+    </ul>
+    
+    <p><strong>Data Source:</strong> <code>GET /api/meds/today?user_id=1</code></p>
+    <p><strong>Layout:</strong> Grid 2 columns (desktop), 1 column (mobile)</p>
+    <p><strong>Empty State:</strong> "Belum ada jadwal. Tambahkan obat pertama di bawah."</p>
+</div>
+
+<h4>3.2 Add Medication Form</h4>
+<p><strong>Purpose:</strong> Tambah jadwal obat baru</p>
+
+<div class="section">
+    <p><strong>Form Fields:</strong></p>
+    <ol>
+        <li><strong>Nama Obat</strong> (Text input, required)
+            <ul>
+                <li>Placeholder: "Contoh: Amlodipine"</li>
+                <li>Validation: Min 2 characters</li>
+            </ul>
+        </li>
+        <li><strong>Dosis</strong> (Text input, required)
+            <ul>
+                <li>Placeholder: "Contoh: 5 mg"</li>
+                <li>Validation: Min 1 character</li>
+            </ul>
+        </li>
+        <li><strong>Jam Minum</strong> (Time inputs, min 1, max unlimited)
+            <ul>
+                <li>Type: <code>&lt;input type="time"&gt;</code></li>
+                <li>Default: 1 input dengan value "08:00"</li>
+                <li>Button "+ Tambah jam lain": Add new time input</li>
+                <li>Button "X": Remove time input (if &gt; 1)</li>
+            </ul>
+        </li>
+    </ol>
+    
+    <p><strong>Submit Button:</strong> "Simpan Jadwal"</p>
+    <ul>
+        <li>Icon: Plus</li>
+        <li>API: <code>POST /api/meds</code></li>
+        <li>Body: <code>{ user_id, nama_obat, dosis, jam_minum: ["08:00", "20:00"] }</code></li>
+    </ul>
+</div>
+
+<h4>3.3 My Medications List</h4>
+<p><strong>Purpose:</strong> Tampilkan daftar obat yang dikonsumsi</p>
+
+<div class="section">
+    <p><strong>Data Displayed per Item:</strong></p>
+    <ul>
+        <li>Nama obat</li>
+        <li>Dosis</li>
+        <li>Jadwal minum (comma separated times)</li>
+        <li>Delete button (Trash icon)</li>
+    </ul>
+    
+    <p><strong>Actions:</strong></p>
+    <ul>
+        <li><strong>Delete Button:</strong>
+            <ul>
+                <li>Confirmation: "Hapus [nama_obat] beserta jadwal dan lognya?"</li>
+                <li>API: <code>DELETE /api/meds/:med_id</code></li>
+                <li>Effect: Remove from list, reload data</li>
+            </ul>
+        </li>
+    </ul>
+    
+    <p><strong>Data Source:</strong> <code>GET /api/meds?user_id=1</code></p>
+</div>
+
+<hr>
+<div class="page-break"></div>
+
+<h4>3.4 Report Side Effects Form</h4>
+<p><strong>Purpose:</strong> Laporkan efek samping obat</p>
+
+<div class="section">
+    <p><strong>Form Fields:</strong></p>
+    <ol>
+        <li><strong>Obat yang Dicurigai</strong> (Select dropdown, required)
+            <ul>
+                <li>Options: List dari medications user</li>
+                <li>Format: "Nama Obat (Dosis)"</li>
+            </ul>
+        </li>
+        <li><strong>Gejala</strong> (Text input, required)
+            <ul>
+                <li>Placeholder: "Contoh: Pusing, batuk kering"</li>
+            </ul>
+        </li>
+        <li><strong>Tingkat Keparahan</strong> (Select dropdown, required)
+            <ul>
+                <li>Options: Ringan, Sedang, Berat</li>
+            </ul>
+        </li>
+        <li><strong>Catatan</strong> (Textarea, optional)
+            <ul>
+                <li>Placeholder: "Deskripsikan gejala lebih detail..."</li>
+                <li>Rows: 3</li>
+            </ul>
+        </li>
+    </ol>
+    
+    <p><strong>Submit Button:</strong> "Kirim Laporan"</p>
+    <ul>
+        <li>API: <code>POST /api/side-effects</code></li>
+        <li>Body: <code>{ user_id, med_id, jenis, keparahan, catatan }</code></li>
+    </ul>
+</div>
+
+<h4>3.5 Side Effects History</h4>
+<p><strong>Purpose:</strong> Riwayat efek samping yang dilaporkan</p>
+
+<div class="section">
+    <p><strong>Data Displayed per Item:</strong></p>
+    <ul>
+        <li>Jenis gejala (bold)</li>
+        <li>Nama obat</li>
+        <li>Tingkat keparahan (badge color-coded):
+            <ul>
+                <li><span class="badge badge-info">Ringan</span></li>
+                <li><span class="badge badge-warning">Sedang</span></li>
+                <li><span class="badge badge-danger">Berat</span></li>
+            </ul>
+        </li>
+        <li>Waktu kejadian (formatted)</li>
+        <li>Catatan (italic, jika ada)</li>
+    </ul>
+    
+    <p><strong>Data Source:</strong> <code>GET /api/side-effects?user_id=1</code></p>
+    <p><strong>Empty State:</strong> "Belum ada efek samping yang dilaporkan."</p>
+</div>
+
+<hr>
+<div class="page-break"></div>
+
+<h3>Feature 4: IoT Simulator</h3>
+
+<h4>4.1 Single Simulation</h4>
+<p><strong>Purpose:</strong> Generate 1 pembacaan BP sesuai skenario</p>
+
+<table>
+    <tr>
+        <th>Button</th>
+        <th>Skenario</th>
+        <th>BP Range</th>
+        <th>Color</th>
+    </tr>
+    <tr>
+        <td><strong>Data Acak</strong> 🎲</td>
+        <td><code>acak</code></td>
+        <td>Random 110-160 mmHg</td>
+        <td>-</td>
+    </tr>
+    <tr>
+        <td><strong>Terkontrol</strong> ✅</td>
+        <td><code>terkontrol</code></td>
+        <td>~128/82 mmHg (normal)</td>
+        <td>Green</td>
+    </tr>
+    <tr>
+        <td><strong>Waspada</strong> ⚠️</td>
+        <td><code>waspada</code></td>
+        <td>~150/95 mmHg (high)</td>
+        <td>Yellow</td>
+    </tr>
+    <tr>
+        <td><strong>Krisis</strong> 🚨</td>
+        <td><code>krisis</code></td>
+        <td>~175/112 mmHg (very high)</td>
+        <td>Red</td>
+    </tr>
+</table>
+
+<div class="section">
+    <p><strong>API:</strong> <code>POST /api/iot/simulate?user_id=1&skenario={skenario}</code></p>
+    
+    <p><strong>Response Display:</strong></p>
+    <ul>
+        <li>Sistolik / Diastolik</li>
+        <li>Nadi</li>
+        <li>Kategori</li>
+        <li>Alert (if any)</li>
+    </ul>
+</div>
+
+<h4>4.2 Time-Travel Seeder</h4>
+<p><strong>Purpose:</strong> Generate riwayat data 7/14/30 hari</p>
+
+<div class="info-box">
+    <p><strong>Patterns (3 options):</strong></p>
+    <ol>
+        <li><strong>Fluktuatif</strong> 📊
+            <ul>
+                <li>Pattern: Naik-turun seperti gelombang</li>
+                <li>Use case: Realistic data</li>
+            </ul>
+        </li>
+        <li><strong>Naik</strong> 📈
+            <ul>
+                <li>Pattern: BP meningkat setiap hari</li>
+                <li>Use case: Demo kondisi memburuk</li>
+            </ul>
+        </li>
+        <li><strong>Turun</strong> 📉
+            <ul>
+                <li>Pattern: BP menurun setiap hari</li>
+                <li>Use case: Demo kondisi membaik</li>
+            </ul>
+        </li>
+    </ol>
+    
+    <p><strong>Duration (3 options per pattern):</strong></p>
+    <ul>
+        <li>7 hari (14 readings: 2× per hari)</li>
+        <li>14 hari (28 readings)</li>
+        <li>30 hari (60 readings)</li>
+    </ul>
+    
+    <p><strong>Total Buttons:</strong> 3 patterns × 3 durations = 9 buttons</p>
+    
+    <p><strong>API:</strong> <code>POST /api/iot/seed?user_id=1&days={days}&pattern={pattern}</code></p>
+</div>
+
+<div class="highlight">
+    <p><strong>⚠️ Warning:</strong> "Seeder akan menghapus data lama dan generate data baru!"</p>
+</div>
+
+<hr>
+<div class="page-break"></div>
+
+<h3>Feature 5: AI Assistant</h3>
+
+<h4>5.1 AI Chatbot</h4>
+<p><strong>Purpose:</strong> Konsultasi kesehatan dengan AI</p>
+
+<div class="section">
+    <p><strong>Components:</strong></p>
+    <ul>
+        <li><strong>Input Textarea:</strong>
+            <ul>
+                <li>Placeholder: "Tulis pertanyaanmu di sini..."</li>
+                <li>Rows: 4</li>
+                <li>Auto-resize</li>
+            </ul>
+        </li>
+        <li><strong>Submit Button:</strong>
+            <ul>
+                <li>Text: "Kirim" (normal), "Memproses..." (loading)</li>
+                <li>Disabled while loading</li>
+            </ul>
+        </li>
+        <li><strong>Response Display:</strong>
+            <ul>
+                <li>Title: "Respons AI:"</li>
+                <li>Text content (formatted)</li>
+                <li>Markdown support (optional)</li>
+            </ul>
+        </li>
+    </ul>
+    
+    <p><strong>API:</strong> <code>POST /api/ai/chat</code></p>
+    <p><strong>Body:</strong> <code>{ user_id, prompt }</code></p>
+    
+    <p><strong>Use Cases:</strong></p>
+    <ul>
+        <li>"Apa penyebab tekanan darah tinggi?"</li>
+        <li>"Menu diet DASH untuk hipertensi?"</li>
+        <li>"Kapan harus ke dokter?"</li>
+        <li>"Efek samping obat Amlodipine?"</li>
+    </ul>
+    
+    <p><strong>Component:</strong> <code>AIChat.jsx</code> (by Oryza)</p>
+</div>
+
+<h4>5.2 AI Recommendation</h4>
+<p><strong>Purpose:</strong> Rekomendasi personal berbasis riwayat</p>
+
+<div class="info-box">
+    <p><strong>Display:</strong></p>
+    <ul>
+        <li><strong>Fase Data:</strong>
+            <ul>
+                <li>&lt; 7 hari: "Fase Awal"</li>
+                <li>7-28 hari: "Fase Tren"</li>
+                <li>&gt; 30 hari: "Fase Personal"</li>
+            </ul>
+        </li>
+        <li><strong>Jumlah Data Dipakai:</strong> Count of readings used</li>
+        <li><strong>Rekomendasi List:</strong>
+            <ul>
+                <li>Bullet points</li>
+                <li>Actionable items</li>
+                <li>Personalized advice</li>
+            </ul>
+        </li>
+    </ul>
+    
+    <p><strong>API:</strong> <code>GET /api/ai/recommendation?user_id=1</code></p>
+    
+    <p><strong>Component:</strong> <code>Recommendation.jsx</code> (by Oryza)</p>
+</div>
+
+<hr>
+<div class="page-break"></div>
+
+<h2>🎨 UI/UX Design</h2>
+
+<h3>Design System</h3>
+
+<div class="section">
+    <h4>Color Palette:</h4>
+    <table>
+        <tr>
+            <th>Color</th>
+            <th>Hex Code</th>
+            <th>Usage</th>
+        </tr>
+        <tr>
+            <td><strong>Primary</strong></td>
+            <td><code>#0D8E7F</code></td>
+            <td>Teal - Trust, healthcare</td>
+        </tr>
+        <tr>
+            <td><strong>Success</strong></td>
+            <td><code>#16A34A</code></td>
+            <td>Green - Positive, healthy</td>
+        </tr>
+        <tr>
+            <td><strong>Warning</strong></td>
+            <td><code>#F59E0B</code></td>
+            <td>Orange - Caution</td>
+        </tr>
+        <tr>
+            <td><strong>Danger</strong></td>
+            <td><code>#DC2626</code></td>
+            <td>Red - Alert, critical</td>
+        </tr>
+        <tr>
+            <td><strong>Background</strong></td>
+            <td><code>#F8FAFB</code></td>
+            <td>Light gray</td>
+        </tr>
+        <tr>
+            <td><strong>Text</strong></td>
+            <td><code>#0F2A2D</code></td>
+            <td>Dark blue-gray</td>
+        </tr>
+    </table>
+    
+    <h4>Typography:</h4>
+    <ul>
+        <li><strong>Font Family:</strong> Inter (Google Fonts)</li>
+        <li><strong>Headings:</strong> Bold, 24-48px</li>
+        <li><strong>Body:</strong> Regular, 14-16px</li>
+        <li><strong>Small:</strong> 12-14px</li>
+    </ul>
+    
+    <h4>Spacing:</h4>
+    <ul>
+        <li><strong>Unit:</strong> 4px base</li>
+        <li><strong>Small:</strong> 8px (2 units)</li>
+        <li><strong>Medium:</strong> 16px (4 units)</li>
+        <li><strong>Large:</strong> 24px (6 units)</li>
+    </ul>
+</div>
+
+<hr>
+<div class="page-break"></div>
+
+<h2>📊 Data Model</h2>
+
+<h3>Key Entities:</h3>
+
+<table>
+    <tr>
+        <th>Entity</th>
+        <th>Key Fields</th>
+    </tr>
+    <tr>
+        <td><strong>User</strong></td>
+        <td>user_id, nama, email, usia, tinggi_cm, riwayat_penyakit</td>
+    </tr>
+    <tr>
+        <td><strong>HealthReading</strong></td>
+        <td>reading_id, user_id, waktu, sistolik, diastolik, nadi, kategori</td>
+    </tr>
+    <tr>
+        <td><strong>BodyCondition</strong></td>
+        <td>condition_id, user_id, tanggal, berat_kg, tidur_jam, langkah, stres_level, asupan_garam_level, gejala</td>
+    </tr>
+    <tr>
+        <td><strong>Medication</strong></td>
+        <td>med_id, user_id, nama_obat, dosis</td>
+    </tr>
+    <tr>
+        <td><strong>MedSchedule</strong></td>
+        <td>schedule_id, med_id, jam_minum</td>
+    </tr>
+    <tr>
+        <td><strong>MedLog</strong></td>
+        <td>log_id, schedule_id, user_id, tanggal, waktu_aktual, status</td>
+    </tr>
+    <tr>
+        <td><strong>SideEffect</strong></td>
+        <td>effect_id, med_id, user_id, waktu, jenis, keparahan, catatan</td>
+    </tr>
+    <tr>
+        <td><strong>Alert</strong></td>
+        <td>alert_id, user_id, reading_id, level, pesan, waktu</td>
+    </tr>
+    <tr>
+        <td><strong>Recommendation</strong></td>
+        <td>rec_id, user_id, dibuat, sumber, isi, jumlah_data_dipakai</td>
+    </tr>
+</table>
+
+<hr>
+<div class="page-break"></div>
+
+<h2>🔄 User Flows</h2>
+
+<h3>Flow 1: First Time User</h3>
+<ol>
+    <li>Open app → Landing page</li>
+    <li>Click "Mulai Monitoring" → Dashboard</li>
+    <li>See empty state → "Generate data lewat Simulator"</li>
+    <li>Navigate to Simulator → Generate seeder 30 hari</li>
+    <li>Back to Dashboard → See data & charts</li>
+    <li>Navigate to Medications → Add first medication</li>
+    <li>Set schedule → Confirm</li>
+    <li>See today's schedule</li>
+</ol>
+
+<h3>Flow 2: Daily Usage</h3>
+<ol>
+    <li>Open app → Dashboard</li>
+    <li>Check latest BP reading</li>
+    <li>See alert (if any)</li>
+    <li>Navigate to Medications</li>
+    <li>Check today's schedule</li>
+    <li>Mark medication as taken</li>
+    <li>View adherence progress</li>
+</ol>
+
+<h3>Flow 3: AI Consultation</h3>
+<ol>
+    <li>Navigate to AI Assistant</li>
+    <li>Read recommendation</li>
+    <li>Type question in chatbot</li>
+    <li>Submit</li>
+    <li>Read AI response</li>
+    <li>Ask follow-up questions</li>
+</ol>
+
+<hr>
+<div class="page-break"></div>
+
+<h2>🧪 Testing Requirements</h2>
+
+<h3>Unit Testing:</h3>
+<ul>
+    <li>API endpoints (Jest + Supertest)</li>
+    <li>Utility functions (bp.js, series.js)</li>
+    <li>Form validation</li>
+</ul>
+
+<h3>Integration Testing:</h3>
+<ul>
+    <li>API → Database flow</li>
+    <li>Frontend → Backend API calls</li>
+    <li>Authentication flow</li>
+</ul>
+
+<h3>E2E Testing:</h3>
+<ul>
+    <li>User flows (Cypress/Playwright)</li>
+    <li>Mobile responsive</li>
+    <li>Browser compatibility</li>
+</ul>
+
+<h3>Performance Testing:</h3>
+<ul>
+    <li>Dashboard load time &lt; 2s</li>
+    <li>API response time &lt; 500ms</li>
+    <li>Chart rendering &lt; 1s</li>
+</ul>
+
+<hr>
+
+<h2>🚀 Deployment</h2>
+
+<h3>Environment:</h3>
+<ul>
+    <li><strong>Development:</strong> http://localhost:5173 (frontend), http://localhost:5000 (backend)</li>
+    <li><strong>Staging:</strong> TBD</li>
+    <li><strong>Production:</strong> TBD</li>
+</ul>
+
+<h3>CI/CD:</h3>
+<ul>
+    <li>GitHub Actions</li>
+    <li>Auto-deploy on merge to <code>main</code></li>
+    <li>Run tests before deploy</li>
+</ul>
+
+<hr>
+<div class="page-break"></div>
+
+<h2>📈 Future Enhancements</h2>
+
+<h3>Phase 2 (Future):</h3>
+<ul>
+    <li>Real IoT device integration (Bluetooth BP monitor)</li>
+    <li>Mobile app (React Native)</li>
+    <li>Multi-user family accounts</li>
+    <li>Doctor portal untuk review data pasien</li>
+    <li>Export data ke PDF</li>
+    <li>Reminder notifications (Push/Email/SMS)</li>
+    <li>Multi-language support</li>
+    <li>Dark mode</li>
+    <li>Offline mode (PWA)</li>
+    <li>Integration with health insurance</li>
+    <li>Medication delivery service</li>
+    <li>Telemedicine video call</li>
+</ul>
+
+<hr>
+
+<h2>👥 Team & Responsibilities</h2>
+
+<table>
+    <tr>
+        <th>Name</th>
+        <th>Role</th>
+        <th>Responsibilities</th>
+    </tr>
+    <tr>
+        <td><strong>Haidar Dare Snowy</strong></td>
+        <td>Backend Core</td>
+        <td>Database, Auth, Medication APIs</td>
+    </tr>
+    <tr>
+        <td><strong>Farida</strong></td>
+        <td>IoT Simulator</td>
+        <td>Simulator, Seeder, Rule Engine</td>
+    </tr>
+    <tr>
+        <td><strong>Oryza</strong></td>
+        <td>AI Engineer</td>
+        <td>Gemini integration, Chatbot, Recommendation</td>
+    </tr>
+    <tr>
+        <td><strong>Akmar</strong></td>
+        <td>Frontend Lead</td>
+        <td>UI/UX, Dashboard, Charts, Integration</td>
+    </tr>
+</table>
+
+<hr>
+
+<h2>📅 Timeline</h2>
+
+<table>
+    <tr>
+        <th>Phase</th>
+        <th>Duration</th>
+        <th>Status</th>
+    </tr>
+    <tr>
+        <td>Planning & Design</td>
+        <td>Week 1-2</td>
+        <td><span class="badge badge-success">✅ Complete</span></td>
+    </tr>
+    <tr>
+        <td>Backend Development</td>
+        <td>Week 3-4</td>
+        <td><span class="badge badge-success">✅ Complete</span></td>
+    </tr>
+    <tr>
+        <td>Frontend Development</td>
+        <td>Week 5-6</td>
+        <td><span class="badge badge-success">✅ Complete</span></td>
+    </tr>
+    <tr>
+        <td>Integration</td>
+        <td>Week 7</td>
+        <td><span class="badge badge-success">✅ Complete</span></td>
+    </tr>
+    <tr>
+        <td>Testing</td>
+        <td>Week 8</td>
+        <td><span class="badge badge-warning">🔄 In Progress</span></td>
+    </tr>
+    <tr>
+        <td>Deployment</td>
+        <td>Week 9</td>
+        <td><span class="badge badge-info">⏳ Pending</span></td>
+    </tr>
+    <tr>
+        <td>Demo/Presentation</td>
+        <td>Week 10</td>
+        <td><span class="badge badge-info">⏳ Pending</span></td>
+    </tr>
+</table>
+
+<hr>
+<div class="page-break"></div>
+
+<h2>✅ Acceptance Criteria</h2>
+
+<h3>Minimum Viable Product (MVP):</h3>
+
+<div class="section">
+    <ul>
+        <li><span class="badge badge-success">✅</span> User dapat melihat dashboard dengan data BP</li>
+        <li><span class="badge badge-success">✅</span> User dapat menambah jadwal obat</li>
+        <li><span class="badge badge-success">✅</span> User dapat log minum obat</li>
+        <li><span class="badge badge-success">✅</span> User dapat generate data simulator</li>
+        <li><span class="badge badge-success">✅</span> User dapat melihat grafik trend BP</li>
+        <li><span class="badge badge-success">✅</span> User dapat konsultasi dengan AI</li>
+        <li><span class="badge badge-success">✅</span> Responsive design (mobile & desktop)</li>
+        <li><span class="badge badge-success">✅</span> Data tersimpan di database</li>
+        <li><span class="badge badge-warning">⏳</span> Deploy ke production server</li>
+        <li><span class="badge badge-warning">⏳</span> User testing dengan 5+ users</li>
+    </ul>
+</div>
+
+<hr>
+
+<h2>📞 Support & Contact</h2>
+
+<div class="info-box">
+    <p><strong>Technical Support:</strong> Team Kelompok 9</p>
+    <p><strong>GitHub Repository:</strong> <a href="https://github.com/yahyasyarif9/hipertensi-ai-monitor">https://github.com/yahyasyarif9/hipertensi-ai-monitor</a></p>
+    <p><strong>Branch Strategy:</strong> <code>main</code> (stable), <code>dev</code> (development), <code>feat/*</code> (features)</p>
+</div>
+
+<hr>
+
+<h2>📝 Change Log</h2>
+
+<table>
+    <tr>
+        <th>Version</th>
+        <th>Date</th>
+        <th>Changes</th>
+    </tr>
+    <tr>
+        <td>1.0.0</td>
+        <td>Nov 2026</td>
+        <td>Initial PRD - All core features complete</td>
+    </tr>
+</table>
+
+<hr>
+
+<div class="highlight">
+    <p><strong>Document Status:</strong> <span class="badge badge-success">✅ APPROVED</span></p>
+    
+    <p><strong>Next Steps:</strong></p>
+    <ol>
+        <li>User testing</li>
+        <li>Bug fixes</li>
+        <li>Performance optimization</li>
+        <li>Production deployment</li>
+        <li>User documentation</li>
+    </ol>
+</div>
+
+<hr>
+
+<p style="text-align: center; color: #888; font-style: italic; margin-top: 40px;">
+    This PRD is a living document and will be updated as the product evolves.
+</p>
+
+<div class="no-print" style="margin-top: 40px; padding: 20px; background: #E0F2F1; border-radius: 8px; text-align: center;">
+    <p><strong>📄 To Save as PDF:</strong></p>
+    <p>File → Print → Save as PDF (Chrome/Edge) atau ⌘+P → PDF (Mac)</p>
+</div>
+
+</body>
+</html>

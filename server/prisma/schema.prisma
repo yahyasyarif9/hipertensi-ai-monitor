@@ -3,8 +3,8 @@ generator client {
 }
 
 datasource db {
-  provider = "postgresql"
-  url      = env("DATABASE_URL")
+  provider = "sqlite"
+  url      = "file:./dev.db"
 }
 
 model User {
@@ -128,7 +128,7 @@ model Recommendation {
   user_id             Int
   dibuat              DateTime @default(now())
   sumber              String   // "rule" | "ai" | "hybrid"
-  isi                 String   @db.Text
+  isi                 String
   jumlah_data_dipakai Int
   fase_data           String?
 
