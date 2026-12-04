@@ -79,7 +79,7 @@ export default function Footer() {
             <ul className="space-y-3">
               <li className="flex items-center gap-2 text-sm text-gray-600">
                 <Mail className="w-4 h-4" />
-                <span>support@healthspharma.com</span>
+                <span>kelompok9@gmail.com</span>
               </li>
               <li className="flex items-center gap-2 text-sm text-gray-600">
                 <Users className="w-4 h-4" />
