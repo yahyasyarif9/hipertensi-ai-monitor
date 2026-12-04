@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Heart, Eye, EyeOff, LogIn, UserPlus } from 'lucide-react';
+import { Heart, Eye, EyeOff, LogIn, UserPlus, Activity, ArrowRight } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 
 const BASE = import.meta.env.VITE_API_URL || '/api';
@@ -41,99 +41,111 @@ export function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-background flex items-center justify-center px-4 py-12">
-      <div className="w-full max-w-md">
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50 relative overflow-hidden flex items-center justify-center px-4 py-12">
+      {/* Animated Background Blobs */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        <div className="absolute top-20 left-10 w-96 h-96 bg-purple-200 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob"></div>
+        <div className="absolute top-40 right-10 w-96 h-96 bg-blue-200 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob animation-delay-2000"></div>
+        <div className="absolute -bottom-8 left-1/2 w-96 h-96 bg-pink-200 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob animation-delay-4000"></div>
+      </div>
+
+      <div className="w-full max-w-md relative z-10">
         {/* Logo */}
-        <div className="mb-8 text-center">
-          <Link to="/" className="inline-flex items-center gap-3">
-            <div className="rounded-xl bg-primary p-3">
-              <Heart className="h-7 w-7 text-white" />
+        <div className="mb-8 text-center animate-fade-in-up">
+          <Link to="/" className="inline-flex items-center gap-3 group">
+            <div className="w-12 h-12 bg-gradient-to-br from-blue-600 to-purple-600 rounded-xl flex items-center justify-center shadow-lg group-hover:shadow-xl transition-all group-hover:scale-110">
+              <Activity className="w-6 h-6 text-white" />
             </div>
-            <div className="text-left">
-              <p className="text-2xl font-bold text-primary">HealthsPharma</p>
-              <p className="text-xs text-gray-500">Monitor Hipertensi</p>
-            </div>
+            <span className="font-bold text-lg text-gray-900">PantauSehat</span>
           </Link>
-          <h1 className="mt-6 text-2xl font-bold text-ink">Selamat Datang Kembali</h1>
-          <p className="mt-1 text-sm text-gray-600">Masuk ke akun Anda untuk melanjutkan</p>
+          <h1 className="mt-6 text-3xl font-bold bg-gradient-to-r from-purple-600 via-blue-600 to-pink-600 bg-clip-text text-transparent">Selamat Datang Kembali</h1>
+          <p className="mt-2 text-sm text-gray-600">Masuk ke akun Anda untuk melanjutkan</p>
         </div>
 
         {/* Form Card */}
-        <div className="panel">
-          {error && (
-            <div className="mb-4 rounded-xl bg-danger-light px-4 py-3 text-sm text-danger-dark font-medium">
-              {error}
-            </div>
-          )}
-
-          <form onSubmit={handleSubmit} className="space-y-4">
-            <div>
-              <label className="label" htmlFor="email">Email</label>
-              <input
-                id="email"
-                type="email"
-                className="field"
-                placeholder="nama@email.com"
-                required
-                autoComplete="email"
-                value={form.email}
-                onChange={(e) => setForm({ ...form, email: e.target.value })}
-              />
-            </div>
-
-            <div>
-              <label className="label" htmlFor="password">Password</label>
-              <div className="relative">
-                <input
-                  id="password"
-                  type={showPass ? 'text' : 'password'}
-                  className="field pr-10"
-                  placeholder="Password Anda"
-                  required
-                  autoComplete="current-password"
-                  value={form.password}
-                  onChange={(e) => setForm({ ...form, password: e.target.value })}
-                />
-                <button
-                  type="button"
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-muted hover:text-ink"
-                  onClick={() => setShowPass(!showPass)}
-                >
-                  {showPass ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
-                </button>
+        <div className="relative group animate-fade-in-up" style={{ animationDelay: '100ms' }}>
+          <div className="absolute -inset-1 bg-gradient-to-r from-purple-600 via-blue-600 to-pink-600 rounded-3xl blur-lg opacity-20 group-hover:opacity-40 transition duration-1000"></div>
+          <div className="relative backdrop-blur-xl bg-white/90 rounded-3xl shadow-2xl p-8 border border-white/20">
+            {error && (
+              <div className="mb-4 rounded-xl bg-red-100/80 border border-red-200 px-4 py-3 text-sm text-red-700 font-medium backdrop-blur-sm">
+                {error}
               </div>
+            )}
+
+            <form onSubmit={handleSubmit} className="space-y-5">
+              <div>
+                <label className="block text-sm font-semibold text-gray-900 mb-2">Email</label>
+                <input
+                  type="email"
+                  className="w-full backdrop-blur-md bg-white/60 border border-white/40 rounded-xl px-4 py-3 text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+                  placeholder="nama@email.com"
+                  required
+                  autoComplete="email"
+                  value={form.email}
+                  onChange={(e) => setForm({ ...form, email: e.target.value })}
+                />
+              </div>
+
+              <div>
+                <label className="block text-sm font-semibold text-gray-900 mb-2">Password</label>
+                <div className="relative">
+                  <input
+                    type={showPass ? 'text' : 'password'}
+                    className="w-full backdrop-blur-md bg-white/60 border border-white/40 rounded-xl px-4 py-3 pr-12 text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+                    placeholder="Password Anda"
+                    required
+                    autoComplete="current-password"
+                    value={form.password}
+                    onChange={(e) => setForm({ ...form, password: e.target.value })}
+                  />
+                  <button
+                    type="button"
+                    className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-700 transition-colors"
+                    onClick={() => setShowPass(!showPass)}
+                  >
+                    {showPass ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
+                  </button>
+                </div>
+              </div>
+
+              <button
+                type="submit"
+                className="w-full backdrop-blur-xl bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-bold py-3 rounded-xl shadow-lg hover:shadow-xl transition-all transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed"
+                disabled={loading}
+              >
+                {loading ? (
+                  <span className="flex items-center justify-center gap-2">
+                    <span className="h-5 w-5 animate-spin rounded-full border-2 border-white border-t-transparent" />
+                    Memproses...
+                  </span>
+                ) : (
+                  <span className="flex items-center justify-center gap-2">
+                    <LogIn className="w-5 h-5" /> Masuk
+                  </span>
+                )}
+              </button>
+            </form>
+
+            <p className="mt-5 text-center text-sm text-gray-600">
+              Belum punya akun?{' '}
+              <Link to="/register" className="font-bold text-blue-600 hover:text-blue-700 transition-colors">
+                Daftar di sini
+              </Link>
+            </p>
+
+            {/* Demo hint */}
+            <div className="mt-4 rounded-xl backdrop-blur-md bg-blue-100/50 border border-blue-200/50 p-3 text-xs text-blue-700">
+              <strong>Tips:</strong> Gunakan akun demo yang sudah ada, atau{' '}
+              <Link to="/register" className="font-bold underline hover:text-blue-800">daftar baru</Link>.
             </div>
-
-            <button
-              type="submit"
-              className="btn btn-primary w-full"
-              disabled={loading}
-            >
-              {loading ? (
-                <span className="flex items-center justify-center gap-2">
-                  <span className="h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent" />
-                  Memproses...
-                </span>
-              ) : (
-                <span className="flex items-center justify-center gap-2">
-                  <LogIn className="h-4 w-4" /> Masuk
-                </span>
-              )}
-            </button>
-          </form>
-
-          <p className="mt-4 text-center text-sm text-gray-600">
-            Belum punya akun?{' '}
-            <Link to="/register" className="font-semibold text-primary hover:underline">
-              Daftar di sini
-            </Link>
-          </p>
-
-          {/* Demo hint */}
-          <div className="mt-4 rounded-xl bg-primary-50 p-3 text-xs text-primary">
-            <strong>Demo:</strong> Gunakan akun demo yang sudah ada di database, atau{' '}
-            <Link to="/register" className="font-semibold underline">daftar baru</Link>.
           </div>
+        </div>
+
+        {/* Footer Link */}
+        <div className="mt-6 text-center animate-fade-in-up" style={{ animationDelay: '200ms' }}>
+          <Link to="/" className="text-sm text-gray-600 hover:text-gray-900 font-medium transition-colors">
+            ← Kembali ke Beranda
+          </Link>
         </div>
       </div>
     </div>
@@ -175,113 +187,179 @@ export function RegisterPage() {
   const set = (key) => (e) => setForm({ ...form, [key]: e.target.value });
 
   return (
-    <div className="min-h-screen bg-background flex items-center justify-center px-4 py-12">
-      <div className="w-full max-w-lg">
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50 relative overflow-hidden py-12">
+      {/* Animated Background Blobs */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        <div className="absolute top-20 left-10 w-96 h-96 bg-purple-200 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob"></div>
+        <div className="absolute top-40 right-10 w-96 h-96 bg-blue-200 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob animation-delay-2000"></div>
+        <div className="absolute -bottom-8 left-1/2 w-96 h-96 bg-pink-200 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob animation-delay-4000"></div>
+      </div>
+
+      <div className="max-w-2xl mx-auto px-4 relative z-10">
         {/* Logo */}
-        <div className="mb-8 text-center">
-          <Link to="/" className="inline-flex items-center gap-3">
-            <div className="rounded-xl bg-primary p-3">
-              <Heart className="h-7 w-7 text-white" />
+        <div className="mb-8 text-center animate-fade-in-up">
+          <Link to="/" className="inline-flex items-center gap-3 group">
+            <div className="w-12 h-12 bg-gradient-to-br from-blue-600 to-purple-600 rounded-xl flex items-center justify-center shadow-lg group-hover:shadow-xl transition-all group-hover:scale-110">
+              <Activity className="w-6 h-6 text-white" />
             </div>
-            <div className="text-left">
-              <p className="text-2xl font-bold text-primary">HealthsPharma</p>
-              <p className="text-xs text-gray-500">Monitor Hipertensi</p>
-            </div>
+            <span className="font-bold text-lg text-gray-900">PantauSehat</span>
           </Link>
-          <h1 className="mt-6 text-2xl font-bold text-ink">Buat Akun Baru</h1>
-          <p className="mt-1 text-sm text-gray-600">Mulai perjalanan kesehatan Anda</p>
+          <h1 className="mt-6 text-3xl font-bold bg-gradient-to-r from-purple-600 via-blue-600 to-pink-600 bg-clip-text text-transparent">Buat Akun Baru</h1>
+          <p className="mt-2 text-sm text-gray-600">Mulai perjalanan kesehatan Anda hari ini</p>
         </div>
 
         {/* Form Card */}
-        <div className="panel">
-          {error && (
-            <div className="mb-4 rounded-xl bg-danger-light px-4 py-3 text-sm text-danger-dark font-medium">
-              {error}
-            </div>
-          )}
+        <div className="relative group animate-fade-in-up" style={{ animationDelay: '100ms' }}>
+          <div className="absolute -inset-1 bg-gradient-to-r from-purple-600 via-blue-600 to-pink-600 rounded-3xl blur-lg opacity-20 group-hover:opacity-40 transition duration-1000"></div>
+          <div className="relative backdrop-blur-xl bg-white/90 rounded-3xl shadow-2xl p-8 border border-white/20">
+            {error && (
+              <div className="mb-4 rounded-xl bg-red-100/80 border border-red-200 px-4 py-3 text-sm text-red-700 font-medium backdrop-blur-sm">
+                {error}
+              </div>
+            )}
 
-          <form onSubmit={handleSubmit} className="space-y-4">
-            {/* Row: Nama */}
-            <div>
-              <label className="label" htmlFor="nama">Nama Lengkap</label>
-              <input id="nama" className="field" placeholder="Budi Santoso" required value={form.nama} onChange={set('nama')} />
-            </div>
-
-            {/* Row: Email */}
-            <div>
-              <label className="label" htmlFor="reg-email">Email</label>
-              <input id="reg-email" type="email" className="field" placeholder="nama@email.com" required autoComplete="email" value={form.email} onChange={set('email')} />
-            </div>
-
-            {/* Row: Password */}
-            <div>
-              <label className="label" htmlFor="reg-password">Password</label>
-              <div className="relative">
+            <form onSubmit={handleSubmit} className="space-y-5">
+              {/* Nama */}
+              <div>
+                <label className="block text-sm font-semibold text-gray-900 mb-2">Nama Lengkap</label>
                 <input
-                  id="reg-password"
-                  type={showPass ? 'text' : 'password'}
-                  className="field pr-10"
-                  placeholder="Minimal 6 karakter"
+                  type="text"
+                  className="w-full backdrop-blur-md bg-white/60 border border-white/40 rounded-xl px-4 py-3 text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+                  placeholder="Budi Santoso"
                   required
-                  minLength={6}
-                  autoComplete="new-password"
-                  value={form.password}
-                  onChange={set('password')}
+                  value={form.nama}
+                  onChange={set('nama')}
                 />
-                <button
-                  type="button"
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-muted hover:text-ink"
-                  onClick={() => setShowPass(!showPass)}
-                >
-                  {showPass ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
-                </button>
               </div>
-            </div>
 
-            {/* Row: Usia & Tinggi */}
-            <div className="grid grid-cols-2 gap-4">
+              {/* Email */}
               <div>
-                <label className="label" htmlFor="usia">Usia (tahun)</label>
-                <input id="usia" type="number" className="field" placeholder="45" required min={1} max={120} value={form.usia} onChange={set('usia')} />
+                <label className="block text-sm font-semibold text-gray-900 mb-2">Email</label>
+                <input
+                  type="email"
+                  className="w-full backdrop-blur-md bg-white/60 border border-white/40 rounded-xl px-4 py-3 text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+                  placeholder="nama@email.com"
+                  required
+                  autoComplete="email"
+                  value={form.email}
+                  onChange={set('email')}
+                />
               </div>
+
+              {/* Password */}
               <div>
-                <label className="label" htmlFor="tinggi">Tinggi (cm)</label>
-                <input id="tinggi" type="number" className="field" placeholder="165" required min={50} max={250} value={form.tinggi_cm} onChange={set('tinggi_cm')} />
+                <label className="block text-sm font-semibold text-gray-900 mb-2">Password</label>
+                <div className="relative">
+                  <input
+                    type={showPass ? 'text' : 'password'}
+                    className="w-full backdrop-blur-md bg-white/60 border border-white/40 rounded-xl px-4 py-3 pr-12 text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+                    placeholder="Minimal 6 karakter"
+                    required
+                    minLength={6}
+                    autoComplete="new-password"
+                    value={form.password}
+                    onChange={set('password')}
+                  />
+                  <button
+                    type="button"
+                    className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-700 transition-colors"
+                    onClick={() => setShowPass(!showPass)}
+                  >
+                    {showPass ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
+                  </button>
+                </div>
               </div>
-            </div>
 
-            {/* Row: Riwayat */}
-            <div>
-              <label className="label" htmlFor="riwayat">Riwayat Penyakit <span className="font-normal text-muted">(opsional)</span></label>
-              <input id="riwayat" className="field" placeholder="Contoh: Hipertensi, Diabetes" value={form.riwayat_penyakit} onChange={set('riwayat_penyakit')} />
-            </div>
+              {/* Usia & Tinggi */}
+              <div className="grid grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-sm font-semibold text-gray-900 mb-2">Usia (tahun)</label>
+                  <input
+                    type="number"
+                    className="w-full backdrop-blur-md bg-white/60 border border-white/40 rounded-xl px-4 py-3 text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+                    placeholder="45"
+                    required
+                    min={1}
+                    max={120}
+                    value={form.usia}
+                    onChange={set('usia')}
+                  />
+                </div>
+                <div>
+                  <label className="block text-sm font-semibold text-gray-900 mb-2">Tinggi (cm)</label>
+                  <input
+                    type="number"
+                    className="w-full backdrop-blur-md bg-white/60 border border-white/40 rounded-xl px-4 py-3 text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+                    placeholder="165"
+                    required
+                    min={50}
+                    max={250}
+                    value={form.tinggi_cm}
+                    onChange={set('tinggi_cm')}
+                  />
+                </div>
+              </div>
 
-            {/* Row: Gaya Hidup */}
-            <div>
-              <label className="label" htmlFor="gaya">Gaya Hidup <span className="font-normal text-muted">(opsional)</span></label>
-              <input id="gaya" className="field" placeholder="Contoh: Kurang olahraga, suka makanan asin" value={form.gaya_hidup} onChange={set('gaya_hidup')} />
-            </div>
+              {/* Riwayat */}
+              <div>
+                <label className="block text-sm font-semibold text-gray-900 mb-2">
+                  Riwayat Penyakit <span className="font-normal text-gray-500">(opsional)</span>
+                </label>
+                <input
+                  type="text"
+                  className="w-full backdrop-blur-md bg-white/60 border border-white/40 rounded-xl px-4 py-3 text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+                  placeholder="Contoh: Hipertensi, Diabetes"
+                  value={form.riwayat_penyakit}
+                  onChange={set('riwayat_penyakit')}
+                />
+              </div>
 
-            <button type="submit" className="btn btn-primary w-full" disabled={loading}>
-              {loading ? (
-                <span className="flex items-center justify-center gap-2">
-                  <span className="h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent" />
-                  Mendaftar...
-                </span>
-              ) : (
-                <span className="flex items-center justify-center gap-2">
-                  <UserPlus className="h-4 w-4" /> Daftar Sekarang
-                </span>
-              )}
-            </button>
-          </form>
+              {/* Gaya Hidup */}
+              <div>
+                <label className="block text-sm font-semibold text-gray-900 mb-2">
+                  Gaya Hidup <span className="font-normal text-gray-500">(opsional)</span>
+                </label>
+                <input
+                  type="text"
+                  className="w-full backdrop-blur-md bg-white/60 border border-white/40 rounded-xl px-4 py-3 text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+                  placeholder="Contoh: Kurang olahraga, suka makanan asin"
+                  value={form.gaya_hidup}
+                  onChange={set('gaya_hidup')}
+                />
+              </div>
 
-          <p className="mt-4 text-center text-sm text-gray-600">
-            Sudah punya akun?{' '}
-            <Link to="/login" className="font-semibold text-primary hover:underline">
-              Masuk di sini
-            </Link>
-          </p>
+              <button
+                type="submit"
+                className="w-full backdrop-blur-xl bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-bold py-3 rounded-xl shadow-lg hover:shadow-xl transition-all transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed"
+                disabled={loading}
+              >
+                {loading ? (
+                  <span className="flex items-center justify-center gap-2">
+                    <span className="h-5 w-5 animate-spin rounded-full border-2 border-white border-t-transparent" />
+                    Mendaftar...
+                  </span>
+                ) : (
+                  <span className="flex items-center justify-center gap-2">
+                    <UserPlus className="w-5 h-5" /> Daftar Sekarang
+                  </span>
+                )}
+              </button>
+            </form>
+
+            <p className="mt-5 text-center text-sm text-gray-600">
+              Sudah punya akun?{' '}
+              <Link to="/login" className="font-bold text-blue-600 hover:text-blue-700 transition-colors">
+                Masuk di sini
+              </Link>
+            </p>
+          </div>
+        </div>
+
+        {/* Footer Link */}
+        <div className="mt-6 text-center animate-fade-in-up" style={{ animationDelay: '200ms' }}>
+          <Link to="/" className="text-sm text-gray-600 hover:text-gray-900 font-medium transition-colors">
+            ← Kembali ke Beranda
+          </Link>
         </div>
       </div>
     </div>
