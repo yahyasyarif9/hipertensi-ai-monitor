@@ -177,16 +177,13 @@ export default function Home() {
       <section className="py-20 bg-gradient-to-br from-green-50 to-blue-50">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
-            {/* Left - Illustration Placeholder */}
+            {/* Left - Doctor & Patient Image */}
             <div className="relative">
-              <div className="bg-white/50 backdrop-blur rounded-3xl p-12 aspect-square flex items-center justify-center">
-                <div className="text-center">
-                  <div className="w-48 h-48 mx-auto bg-gradient-to-br from-blue-100 to-green-100 rounded-full flex items-center justify-center mb-6">
-                    <Heart className="w-24 h-24 text-primary-600" />
-                  </div>
-                  <p className="text-sm text-gray-600">Ilustrasi: Dokter & Pasien</p>
-                </div>
-              </div>
+              <img 
+                src="https://images.unsplash.com/photo-1576091160550-112173f31c74?w=600&h=600&fit=crop" 
+                alt="Dokter dan Pasien berkonsultasi"
+                className="w-full h-full object-cover rounded-3xl shadow-2xl"
+              />
             </div>
 
             {/* Right - Benefits List */}
