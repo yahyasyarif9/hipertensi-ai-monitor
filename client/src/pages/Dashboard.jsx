@@ -113,14 +113,14 @@ export default function Dashboard() {
             )}
 
             {/* Latest BP Reading Card */}
-            <div className="bg-gradient-to-br from-slate-800 via-slate-900 to-slate-950 rounded-2xl p-8 text-white">
-              <div className="flex items-center justify-between mb-6">
+            <div className="bg-gradient-to-br from-slate-800 via-slate-900 to-slate-950 rounded-2xl p-4 sm:p-6 md:p-8 text-white">
+              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-6">
                 <div>
-                  <h2 className="text-lg font-semibold opacity-90">Tekanan darah terbaru</h2>
-                  <p className="text-sm opacity-75">{latest ? fmtTime(latest.waktu) : 'Belum ada data'}</p>
+                  <h2 className="text-base sm:text-lg font-semibold opacity-90">Tekanan darah terbaru</h2>
+                  <p className="text-xs sm:text-sm opacity-75">{latest ? fmtTime(latest.waktu) : 'Belum ada data'}</p>
                 </div>
                 {cat && (
-                  <span className={`text-xs px-3 py-1.5 rounded-full font-semibold ${BADGE_SOLID[cat.key] || 'bg-primary-600 text-white'}`}>
+                  <span className={`text-xs px-3 py-1.5 rounded-full font-semibold whitespace-nowrap ${BADGE_SOLID[cat.key] || 'bg-primary-600 text-white'}`}>
                     {cat.label}
                   </span>
                 )}
@@ -128,15 +128,17 @@ export default function Dashboard() {
 
               {latest ? (
                 <>
-                  <div className="bg-white rounded-2xl p-8 mb-6">
-                    <div className="flex items-baseline justify-center gap-4 mb-4">
-                      <div className="text-7xl font-bold text-gray-900">{latest.sistolik}</div>
-                      <div className="text-5xl text-gray-400 font-light pb-2">/</div>
-                      <div className="text-7xl font-bold text-gray-900">{latest.diastolik}</div>
-                      <div className="text-base text-gray-600 font-medium self-end pb-2">mmHg</div>
+                  <div className="bg-white rounded-2xl p-4 sm:p-6 md:p-8 mb-6">
+                    <div className="flex flex-col items-center justify-center gap-2 sm:gap-4 mb-4">
+                      <div className="flex items-baseline justify-center gap-2 sm:gap-4">
+                        <div className="text-5xl sm:text-6xl md:text-7xl font-bold text-gray-900">{latest.sistolik}</div>
+                        <div className="text-3xl sm:text-4xl md:text-5xl text-gray-400 font-light pb-2">/</div>
+                        <div className="text-5xl sm:text-6xl md:text-7xl font-bold text-gray-900">{latest.diastolik}</div>
+                      </div>
+                      <div className="text-xs sm:text-base text-gray-600 font-medium">mmHg</div>
                     </div>
                     <div className="text-center">
-                      <p className="text-sm text-gray-600 mb-4">Sistolik / Diastolik</p>
+                      <p className="text-xs sm:text-sm text-gray-600 mb-4">Sistolik / Diastolik</p>
 
                       {/* BP Range Indicator */}
                       <div className="relative h-2.5 bg-gray-200 rounded-full mb-3 overflow-hidden">
@@ -153,7 +155,7 @@ export default function Dashboard() {
                           style={{ left: `${zonePos}%`, transform: 'translate(-50%, -50%)' }}
                         />
                       </div>
-                      <div className="flex justify-between text-xs text-gray-500">
+                      <div className="flex flex-col sm:flex-row justify-between gap-2 text-xs text-gray-500">
                         <span>Normal (&lt;120)</span>
                         <span className="font-semibold text-gray-900">Posisi Anda</span>
                         <span>Krisis (≥180)</span>
@@ -162,23 +164,23 @@ export default function Dashboard() {
                   </div>
 
                   {/* Heart Rate */}
-                  <div className="flex items-center justify-center gap-6 text-sm">
+                  <div className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6 text-xs sm:text-sm">
                     <div className="flex items-center gap-2">
                       <Heart className="w-4 h-4 text-red-400" />
                       <span className="opacity-75">
                         {latest.sumber === 'simulasi_iot' ? 'Simulator IoT' : latest.sumber || 'Manual'}
                       </span>
                     </div>
-                    <div className="w-px h-4 bg-white/20" />
+                    <div className="hidden sm:block w-px h-4 bg-white/20" />
                     <div>
                       <span className="font-semibold">{latest.nadi} bpm</span>
                     </div>
                   </div>
                 </>
               ) : (
-                <div className="py-12 text-center">
+                <div className="py-8 sm:py-12 text-center">
                   <Empty>
-                    <span className="text-white/70">
+                    <span className="text-white/70 text-xs sm:text-sm">
                       Belum ada pengukuran. Buat data lewat{' '}
                       <Link to="/simulator" className="text-primary-300 underline font-semibold">
                         Simulator IoT
