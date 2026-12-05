@@ -178,12 +178,34 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             {/* Left - Doctor & Patient Image */}
-            <div className="relative">
-              <img 
-                src="https://images.unsplash.com/photo-1576091160550-112173f31c74?w=600&h=600&fit=crop" 
-                alt="Dokter dan Pasien berkonsultasi"
-                className="w-full h-full object-cover rounded-3xl shadow-2xl"
-              />
+            <div className="relative h-80 sm:h-96 lg:h-full lg:min-h-96">
+              <div className="absolute inset-0 bg-gradient-to-br from-blue-100 via-blue-50 to-purple-100 rounded-3xl overflow-hidden">
+                {/* Decorative elements */}
+                <div className="absolute top-8 left-8 w-24 h-24 bg-blue-200 rounded-full opacity-30 blur-2xl"></div>
+                <div className="absolute bottom-8 right-8 w-32 h-32 bg-purple-200 rounded-full opacity-30 blur-2xl"></div>
+                
+                {/* Content */}
+                <div className="relative h-full flex items-center justify-center p-6 sm:p-8">
+                  <div className="text-center space-y-4">
+                    <div className="inline-block">
+                      <div className="w-24 h-24 sm:w-32 sm:h-32 mx-auto bg-gradient-to-br from-green-400 to-blue-600 rounded-full flex items-center justify-center shadow-xl">
+                        <svg className="w-12 h-12 sm:w-16 sm:h-16 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z" />
+                        </svg>
+                      </div>
+                    </div>
+                    <div>
+                      <h3 className="text-lg sm:text-xl font-bold text-gray-900">Konsultasi Medis</h3>
+                      <p className="text-sm text-gray-600 mt-1">Berkonsultasi dengan dokter profesional</p>
+                    </div>
+                    <div className="pt-4 space-y-2">
+                      <div className="inline-block px-4 py-2 bg-green-100 text-green-700 rounded-full text-xs font-medium">
+                        ✓ Tersedia 24/7
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
 
             {/* Right - Benefits List */}
