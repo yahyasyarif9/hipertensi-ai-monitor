@@ -5,6 +5,7 @@ import * as mock from './mock';
 export const getUserId = () => Number(localStorage.getItem('hp_user_id') || import.meta.env.VITE_DEMO_USER_ID || 1);
 export const USER_ID = getUserId(); // backward compat
 const USE_MOCK = import.meta.env.VITE_USE_MOCK === 'true';
+// Vercel will handle /api routes automatically
 const BASE = import.meta.env.VITE_API_URL || '/api';
 
 async function req(path, options = {}) {
